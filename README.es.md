@@ -5,7 +5,7 @@
 
 <h1 align="center">Orquestrar</h1>
 
-<p align="center">Ejecutar varios agentes de código a la vez suele terminar contigo uniendo su trabajo a mano. Con esta skill para <a href="https://orca.dev">Orca</a>, describes el trabajo una vez: un agente lo divide, cada worker programa en su propia copia del proyecto, y a <code>main</code> solo llega lo que pasó los tests.</p>
+<p align="center">Ejecutar varios agentes de código a la vez suele terminar contigo uniendo su trabajo a mano. Con esta skill para <a href="https://orca.dev">Orca</a>, describes el trabajo una vez: un agente lo divide, cada worker programa en su propia copia del proyecto, y a <code>main</code> solo llega lo que otro worker revisó.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Requiere-Orca-2347B0?style=flat-square" alt="Requiere Orca">
@@ -31,44 +31,49 @@ Ejecutar agentes en paralelo se convierte en tu trabajo:
 - Las worktrees siguen abiertas cuando el trabajo termina y se van acumulando.
 - Al final, lees cada terminal, unes todo a mano y ejecutas los tests.
 
-Orquestrar es una skill para [Orca](https://orca.dev), la app que ejecuta varios agentes de código en paralelo, cada uno en su worktree. El agente con el que hablas se vuelve el orquestador: pregunta, divide el trabajo, elige el modelo de cada tarea, revisa las pruebas e informa. No escribe código. Eso lo hacen los workers.
+Orquestrar es una skill para [Orca](https://orca.dev), la app que ejecuta varios agentes de código en paralelo, cada uno en su worktree. El agente con el que hablas se vuelve el orquestador, sea cual sea su modelo: pregunta, divide el trabajo, elige el modelo de cada tarea, exige las pruebas e informa. No escribe código. Eso lo hacen los workers. Tú solo conversas con él.
 
 Qué cambia:
 
-- **`main` solo recibe lo que pasó los tests.** Cada worker trabaja en su propia copia. Un worker de merge trae las copias de una en una y ejecuta los tests en cada paso.
-- **Cada tarea va al modelo más barato que la resuelve.** Antes de cada lanzamiento, el orquestador comprueba en Orca qué herramientas están instaladas y cuánta cuota le queda a cada una. No necesitas saber el nombre de ningún modelo.
-- **Solo decides lo que no tiene vuelta atrás.** Push, deploy, borrar, usar el nivel tope y añadir un modelo al catálogo esperan tu aprobación.
+- **Quien hace no revisa.** Otro worker intenta rechazar cada entrega. Solo se une lo aprobado.
+- **El modelo se ajusta a la tarea.** El orquestador ve en Orca los modelos que tienes, lee en las páginas oficiales para qué sirve cada uno y propone cuál es fuerte, medio y ligero. No necesitas saber el nombre de ningún modelo.
+- **La cuota tiene el límite que tú pongas.** Sigue la ventana de 5 horas y la semanal de cada proveedor, cuando Orca las informa, y no abre workers nuevos después del límite.
+- **Las reglas son tuyas.** La skill sugiere una configuración inicial y pregunta si quieres cambiar algo. Nada viene fijo.
 
 ## Demostración y funciones
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/diagrama-es-escuro.png">
-    <img src="assets/diagrama-es-claro.png" alt="Diagrama: main arriba; tres workers abren copias; los workers 1 y 2 vuelven tras los tests; el worker 3 solo lee y se cierra sin volver" width="900">
+    <img src="assets/diagrama-es-claro.png" alt="Diagrama: main arriba; tres workers abren copias; los workers 1 y 2 vuelven después de que otro los revisa; el worker 3 solo lee y se cierra sin volver" width="900">
   </picture>
 </p>
 
 <sub>Diagrama del flujo. No es una captura de un uso real.</sub>
 
-1. **Describes el trabajo.** El orquestador pregunta hasta saber qué cuenta como terminado y muestra la división en una tabla corta antes de empezar.
-2. **Cada worker trabaja en su propia copia**, con el modelo más barato que resuelve la tarea. Tiene hasta 3 intentos. Si no alcanza, para y avisa.
-3. **Un worker de merge lleva las copias a `main`** de una en una y ejecuta los tests en cada paso.
-4. **Recibes el informe con pruebas:** qué quedó listo, qué quedó abierto y qué espera tu aprobación. Las copias se cierran.
+1. **Llamas a la skill.** El orquestador lee Orca, muestra tus proveedores, modelos y cuotas, sugiere una configuración inicial y pregunta qué quieres cambiar y qué quieres hacer.
+2. **Divide el trabajo.** Una tabla corta dice quién hace cada tarea, quién la revisa y con qué modelo.
+3. **Cada worker trabaja en su propia copia** y entrega con pruebas: un test, un archivo o una captura.
+4. **Otro worker revisa.** Lo aprobado se une como tú elegiste.
+5. **Recibes el informe:** qué quedó listo, las pruebas, qué quedó abierto y qué espera tu aprobación.
 
-| Tipo de tarea | Nivel | Esfuerzo |
-| --- | --- | --- |
-| Consulta, lectura, búsqueda, extracción | barato | low |
-| Código puntual, ajuste pequeño, test rápido | barato | medium |
-| Pantallas, interfaz, lectura de imágenes | intermedio | medium |
-| Merge y batería de tests | intermedio | medium |
-| Revisión y control de seguridad | intermedio | high |
-| Investigación a fondo | intermedio | high |
-| Código grande, migración, integración arriesgada | fuerte | high |
-| Decisión ambigua, problema sin solución conocida | tope, con tu aprobación | high |
+### Qué eliges tú
 
-### Prueba
+En la primera conversación, muestra esta sugerencia y pregunta si quieres cambiar algo. Puedes aceptarla entera, cambiar un punto o cambiarlo todo, y volver a cambiarla después con solo decirlo.
 
-[PENDIENTE: primer trabajo real con `/orquestrar`. Cuántos workers, cuánto tiempo, cuánta cuota, qué falló y cómo se resolvió.]
+| Tú eliges | Sugerencia inicial |
+| --- | --- |
+| Modelo de cada tarea | el más ligero que la resuelva |
+| Límite de cuota | 80% de las 5 horas y 70% de la semana |
+| Intentos por worker | 3 |
+| Cuando se acaban | preguntarte |
+| Quién revisa | un worker de otro proveedor, si lo hay |
+| Cómo se une | un worker une después de la revisión |
+| Qué espera tu aprobación | la división, push, deploy y borrar |
+| Workers a la vez | 3 |
+| Cuándo cerrar las copias | después del merge, conservando las branches |
+
+Tus elecciones se quedan en tu computadora.
 
 ## Cómo empezar
 
@@ -85,7 +90,7 @@ Qué cambia:
    /orquestrar
    ```
 
-La primera vez, elige algo pequeño para ver el flujo completo. Sin catálogo, el orquestador investiga las herramientas y los modelos que tienes y te muestra el catálogo antes de guardarlo.
+La primera vez, elige algo pequeño para ver el flujo completo. No rellenas nada: el orquestador arma el catálogo con los proveedores que tienes en Orca. Con uno basta. OpenCode y Gemini CLI todavía son experimentales.
 
 ## Documentación y ayuda
 
@@ -94,16 +99,6 @@ La primera vez, elige algo pequeño para ver el flujo completo. Sin catálogo, e
 | Reglas completas del orquestador y de los workers | [SKILL.md](SKILL.md) |
 | Orca | [orca.dev](https://orca.dev) |
 | Errores y sugerencias | [Issues](https://github.com/ba-lison/orca_plugin_orquestrar/issues) |
-
-### Dudas
-
-**¿Y si un worker se equivoca?** Tiene hasta 3 intentos en su propia copia. Si no lo resuelve, para, y el orquestador te trae el caso. `main` no se toca.
-
-**¿Va a gastar mi cuota?** El orquestador empieza por el nivel más barato y comprueba la cuota de cada herramienta en Orca antes de lanzar. Una herramienta con la cuota semanal al 100% no recibe workers.
-
-**¿Un worker puede salirse de lo acordado?** Cada tarea lleva las reglas por escrito: tocar solo los archivos permitidos, no llamar a otros agentes, hacer commit solo en su copia y nunca hacer push. Si tiene que decidir alcance, arquitectura o seguridad, pregunta antes.
-
-**¿Funciona sin Orca?** No. La skill usa los comandos de orquestación de Orca para crear las copias, abrir los workers e intercambiar mensajes con ellos.
 
 ### Créditos y materiales de terceros
 

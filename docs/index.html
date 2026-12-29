@@ -364,6 +364,7 @@ svg.traco text { font: 400 15px var(--fonte-detalhe); fill: var(--texto-2); }
 
 /* diagrama do caminho */
 .fluxo { overflow-x: auto; }
+@media (max-width: 760px) { .fluxo { display: none; } } /* os passos logo abaixo dizem o mesmo */
 .fluxo svg { display: block; width: 100%; min-width: 680px; height: auto; }
 .fluxo path { fill: none; stroke: var(--texto); stroke-linecap: round; }
 .f-main { stroke-width: 4; }
@@ -395,10 +396,7 @@ details[open] summary::after { content: "–"; }
 .ganho details { margin-top: var(--esp-5); border-top: 1px solid var(--linha); }
 .ganho .tabela { margin-top: var(--esp-3); }
 .ganho table { min-width: 0; }
-.faq { max-width: var(--container-texto); }
-.faq details { border-top: 1px solid var(--linha); }
-.faq details:last-child { border-bottom: 1px solid var(--linha); }
-.faq details p { padding-bottom: var(--esp-5); color: var(--texto-2); }
+.ganho .tag { white-space: normal; }
 .pendente { border: 1px dashed var(--linha-forte); padding: var(--esp-5); color: var(--texto-2); max-width: var(--container-texto); font: var(--tipo-texto-ui); }
 .fecho .uso { margin: 0 0 var(--esp-6); counter-reset: u; }
 .fecho .uso li { counter-increment: u; display: grid; grid-template-columns: 32px minmax(0,1fr); }
@@ -478,13 +476,16 @@ details[open] summary::after { content: "–"; }
       <path class="f-ramo" d="M300 70 C340 70 340 220 380 220 H640 C680 220 680 70 720 70"/>
       <path class="f-ramo f-leitura" d="M340 70 C380 70 380 290 420 290 H600"/>
       <circle class="f-no" cx="260" cy="70" r="6"/><circle class="f-no" cx="300" cy="70" r="6"/><circle class="f-no" cx="340" cy="70" r="6"/>
+      <circle class="f-no" cx="531" cy="148" r="6"/><circle class="f-no" cx="625" cy="220" r="6"/>
       <circle class="f-junta" cx="600" cy="70" r="7"/><circle class="f-junta" cx="720" cy="70" r="7"/>
       <path class="f-fecha" d="M592 282 L608 298 M608 282 L592 298"/>
       <circle class="f-fim" cx="860" cy="70" r="8"/>
       <text class="f-forte" x="20" y="48" data-t="f2_main"></text>
       <text x="300" y="48" text-anchor="middle" data-t="f2_abre"></text>
-      <text x="400" y="140" data-t="f2_w1"></text>
+      <text x="386" y="140" data-t="f2_w1"></text>
       <text x="440" y="210" data-t="f2_w2"></text>
+      <text x="531" y="174" text-anchor="middle" data-t="f2_conf"></text>
+      <text x="625" y="244" text-anchor="middle" data-t="f2_conf"></text>
       <text x="460" y="280" data-t="f2_w3"></text>
       <text x="660" y="48" text-anchor="middle" data-t="f2_junta"></text>
       <text x="620" y="295" data-t="f2_fecha"></text>
@@ -501,41 +502,27 @@ details[open] summary::after { content: "–"; }
   <div class="corpo ganhos">
     <div class="ganho"><h3 data-t="b1_tit"></h3><p data-t="b1_txt"></p></div>
     <div class="ganho"><h3 data-t="b2_tit"></h3><p data-t="b2_txt"></p>
-      <details><summary data-t="b2_mais"></summary>
+    </div>
+    <div class="ganho"><h3 data-t="b3_tit"></h3><p data-t="b3_txt"></p>
+      <details><summary data-t="b3_mais"></summary>
         <div class="tabela" role="region" tabindex="0" data-t-label="tab_label">
           <table>
-      <thead><tr><th data-t="th1"></th><th data-t="th2"></th><th data-t="th3"></th></tr></thead>
+      <thead><tr><th data-t="th1"></th><th data-t="th2"></th></tr></thead>
       <tbody>
-        <tr><td data-t="t1"></td><td><span class="tag" data-t="barato"></span></td><td>low</td></tr>
-        <tr><td data-t="t2"></td><td><span class="tag" data-t="barato"></span></td><td>medium</td></tr>
-        <tr><td data-t="t3"></td><td><span class="tag" data-t="inter"></span></td><td>medium</td></tr>
-        <tr><td data-t="t4"></td><td><span class="tag" data-t="inter"></span></td><td>medium</td></tr>
-        <tr><td data-t="t5"></td><td><span class="tag" data-t="inter"></span></td><td>high</td></tr>
-        <tr><td data-t="t6"></td><td><span class="tag" data-t="inter"></span></td><td>high</td></tr>
-        <tr><td data-t="t7"></td><td><span class="tag" data-t="forte"></span></td><td>high</td></tr>
-        <tr><td data-t="t8"></td><td><span class="tag topo-faixa" data-t="topo"></span></td><td>high</td></tr>
+        <tr><td data-t="t1"></td><td data-t="v1"></td></tr>
+        <tr><td data-t="t2"></td><td data-t="v2"></td></tr>
+        <tr><td data-t="t3"></td><td data-t="v3"></td></tr>
+        <tr><td data-t="t4"></td><td data-t="v4"></td></tr>
+        <tr><td data-t="t5"></td><td data-t="v5"></td></tr>
+        <tr><td data-t="t6"></td><td data-t="v6"></td></tr>
+        <tr><td data-t="t7"></td><td data-t="v7"></td></tr>
+        <tr><td data-t="t8"></td><td data-t="v8"></td></tr>
+        <tr><td data-t="t9"></td><td data-t="v9"></td></tr>
       </tbody>
     </table>
         </div>
       </details>
     </div>
-    <div class="ganho"><h3 data-t="b3_tit"></h3><p data-t="b3_txt"></p></div>
-  </div>
-</div></section>
-
-<section class="bloco" id="prova"><div class="wrap">
-  <div class="cab"><p class="rotulo" data-t="s4_rot"></p><h2 data-t="s4_tit"></h2></div>
-  <p class="corpo pendente" data-t="prova_need"></p>
-</div></section>
-
-<section class="bloco" id="duvidas"><div class="wrap">
-  <div class="cab"><p class="rotulo" data-t="s5_rot"></p><h2 data-t="s5_tit"></h2></div>
-  <div class="corpo faq">
-    <details><summary data-t="f1_q"></summary><p data-t="f1_a"></p></details>
-    <details><summary data-t="f2_q"></summary><p data-t="f2_a"></p></details>
-    <details><summary data-t="f3_q"></summary><p data-t="f3_a"></p></details>
-    <details><summary data-t="f4_q"></summary><p data-t="f4_a"></p></details>
-    <details><summary data-t="f5_q"></summary><p data-t="f5_a"></p></details>
   </div>
 </div></section>
 
@@ -956,7 +943,7 @@ pt: {
   doc_titulo: "Orquestrar",
   rotulo: "Skill para o Orca",
   titulo: "Vários agentes no mesmo projeto, sem um pisar no outro",
-  lead: "Você descreve o trabalho uma vez. Um agente pergunta o que conta como pronto, divide em tarefas e entrega cada uma a um worker do Orca, na própria cópia do projeto. Ele volta com prova, e só entra na main o que passou nos testes.",
+  lead: "Você descreve o trabalho uma vez. Um agente divide em tarefas, entrega cada uma a um worker do Orca na própria cópia do projeto e manda outro worker conferir. Só entra na main o que passou.",
   feito: "Feita para o " + ORCA + ", o app que roda vários agentes de código em paralelo, cada um na sua worktree. Usa os comandos de orquestração dele e não funciona sem ele.",
   cta1: "Ver como começar",
   fig1: "Uma pessoa trabalha no notebook. Do notebook sai uma linha que chega a três pessoas, cada uma no próprio notebook e na própria mesa.",
@@ -968,48 +955,33 @@ pt: {
   pr4: "No fim, você lê cada terminal, junta tudo à mão e roda os testes.",
   s2_rot: "Como funciona",
   s2_tit: "Você conversa com um agente. O Orca roda o resto.",
-  s2_txt: "A <code>main</code> é a versão oficial do projeto. Cada worker trabalha numa cópia dela, e só volta o que foi testado.",
-  fig2: "Diagrama: a main é uma linha horizontal em cima. Três workers abrem cópias a partir dela. Os workers 1 e 2 mudam código e voltam para a main, onde o worker de merge junta e testa. O worker 3 só lê e a cópia dele fecha sem voltar. No fim da main, o resultado pronto.",
-  f2_main: "main · versão oficial", f2_abre: "cada worker abre uma cópia", f2_w1: "worker 1 · muda código", f2_w2: "worker 2 · muda código", f2_w3: "worker 3 · só lê", f2_junta: "merge: junta e testa, uma por vez", f2_fecha: "fecha sem voltar", f2_fim: "pronto",
-  c1: "<strong>Você descreve o trabalho.</strong> O orquestrador pergunta até saber o que conta como pronto e mostra a divisão numa tabela curta antes de começar.",
-  c2: "<strong>Cada worker trabalha na própria cópia</strong>, com o modelo mais barato que dá conta da tarefa. Ele tem até 3 tentativas. Se não der, para e avisa.",
-  c3: "<strong>Um worker de merge junta as cópias na main</strong>, uma por vez, e roda os testes a cada passo.",
-  c4: "<strong>Você recebe o relato com prova:</strong> o que ficou pronto, o que ficou aberto e o que espera o seu sim. As cópias são fechadas.",
+  s2_txt: "A <code>main</code> é a versão oficial do projeto. Cada worker trabalha numa cópia dela, e só volta o que outro worker conferiu.",
+  fig2: "Diagrama: a main é uma linha horizontal em cima. Três workers abrem cópias a partir dela. Os workers 1 e 2 mudam código, outro worker confere cada um, e eles voltam para a main, onde o worker de merge junta o que foi aprovado. O worker 3 só lê e a cópia dele fecha sem voltar. No fim da main, o resultado pronto.",
+  f2_main: "main · versão oficial", f2_abre: "cada worker abre uma cópia", f2_w1: "worker 1 · muda código", f2_w2: "worker 2 · muda código", f2_w3: "worker 3 · só lê", f2_conf: "outro confere", f2_junta: "merge do que foi aprovado", f2_fecha: "fecha sem voltar", f2_fim: "pronto",
+  c1: "<strong>Você chama a skill e conversa.</strong> O orquestrador lê o Orca, mostra seus provedores, modelos e cotas, sugere uma configuração inicial e pergunta o que você quer mudar e o que quer fazer.",
+  c2: "<strong>Cada worker trabalha na própria cópia</strong>, com um modelo que combina com a tarefa, e entrega com prova.",
+  c3: "<strong>Outro worker confere.</strong> O que passa é juntado do jeito que você escolheu.",
+  c4: "<strong>Você recebe o relato:</strong> o que ficou pronto, a prova, o que ficou aberto e o que espera o seu sim.",
   s3_rot: "O que muda",
   s3_tit: "Você deixa de ser o integrador",
-  b1_tit: "A main só recebe o que passou nos testes",
-  b1_txt: "Cada worker pode errar à vontade na própria cópia. Quem junta é um worker de merge, uma cópia por vez, com os testes rodando a cada passo.",
-  b2_tit: "Cada tarefa vai para o modelo mais barato que resolve",
-  b2_txt: "Antes de cada disparo, o orquestrador confere no Orca quais ferramentas estão instaladas e quanto de cota cada uma ainda tem. Você não precisa saber o nome de nenhum modelo.",
-  b2_mais: "Ver a faixa de cada tipo de tarefa",
-  b3_tit: "Você só decide o que não tem volta",
-  b3_txt: "Push, deploy, apagar, usar o modelo mais caro e pôr um modelo novo no catálogo esperam o seu sim. O resto anda sozinho.",
-  tab_label: "Tipo de tarefa, faixa e esforço",
-  th1: "Tipo de tarefa", th2: "Faixa", th3: "Esforço",
-  t1: "Consulta, leitura, busca, extração",
-  t2: "Código pontual, ajuste pequeno, teste rápido",
-  t3: "Tela, interface, leitura de imagem",
-  t4: "Merge e suíte de testes",
-  t5: "Conferência e revisão de segurança",
-  t6: "Pesquisa profunda",
-  t7: "Código grande, migração, integração arriscada",
-  t8: "Decisão ambígua, problema sem solução conhecida",
-  barato: "barato", inter: "intermediário", forte: "forte", topo: "topo, com o seu sim",
-  s4_rot: "Prova",
-  s4_tit: "Um trabalho real, do pedido ao relato",
-  prova_need: "[PENDENTE: primeiro trabalho real com /orquestrar. Quantos workers, quanto tempo, quanto de cota, o que falhou e como foi resolvido. Entra depois do teste.]",
-  s5_rot: "Dúvidas",
-  s5_tit: "Antes de usar",
-  f1_q: "E se um worker errar?",
-  f1_a: "Ele tem até 3 tentativas na própria cópia. Se não resolver, para, e o orquestrador traz o caso para você. A main não é tocada.",
-  f2_q: "Vai gastar minha cota?",
-  f2_a: "O orquestrador começa pela faixa mais barata e confere a cota de cada ferramenta no Orca antes de disparar. Ferramenta com a cota da semana em 100% não recebe worker.",
-  f3_q: "Um worker pode sair do combinado?",
-  f3_a: "Cada tarefa leva as regras por escrito: mexer só nos arquivos liberados, não chamar outros agentes, fazer commit só na própria cópia e nunca dar push. Se precisar decidir escopo, arquitetura ou segurança, ele pergunta antes.",
-  f4_q: "Preciso montar alguma coisa antes?",
-  f4_a: "Só ter o Orca e uma ferramenta de agente com login feito. No primeiro uso, o orquestrador pesquisa as ferramentas e os modelos que você tem e mostra o catálogo antes de gravar.",
-  f5_q: "Funciona sem o Orca?",
-  f5_a: "Não. A skill usa os comandos de orquestração do Orca para criar as cópias, abrir os workers e trocar mensagens com eles.",
+  b1_tit: "Quem faz não confere",
+  b1_txt: "Outro worker tenta reprovar cada entrega. Só o que passa é juntado.",
+  b2_tit: "O modelo combina com a tarefa",
+  b2_txt: "O orquestrador vê no Orca os modelos que você tem, lê nas páginas oficiais para que cada um serve e propõe quem é forte, médio e fraco. Ele acompanha a cota de 5 horas e a da semana e respeita o limite que você der.",
+  b3_tit: "As regras são suas",
+  b3_txt: "A skill sugere uma configuração inicial e pergunta se você quer mudar alguma coisa. Nada vem travado, e você muda de novo quando quiser, só falando.",
+  tab_label: "O que você escolhe e a sugestão inicial",
+  b3_mais: "Ver a configuração sugerida",
+  th1: "Você escolhe", th2: "Sugestão inicial",
+  t1: "Modelo de cada tarefa", v1: "o mais fraco que dê conta",
+  t2: "Limite de cota", v2: "80% das 5 horas e 70% da semana",
+  t3: "Tentativas de cada worker", v3: "3",
+  t4: "Quando elas acabam", v4: "perguntar a você",
+  t5: "Quem confere", v5: "um worker de outro provedor, se houver",
+  t6: "Como junta", v6: "um worker junta depois da conferência",
+  t7: "O que espera o seu sim", v7: "a divisão, push, deploy e apagar",
+  t8: "Workers ao mesmo tempo", v8: "3",
+  t9: "Quando fechar as cópias", v9: "depois do merge, mantendo as branches",
   s6_rot: "Começar",
   s6_tit: "Comece pelo próximo trabalho que você ia dividir",
   s6_txt: "Na primeira vez, escolha algo pequeno, para ver o fluxo inteiro.",
@@ -1018,15 +990,14 @@ pt: {
   u3: "Abra uma conversa no projeto e chame a skill:",
   copiar: "Copiar", copiado: "Copiado",
   cta2: "Baixar a skill no GitHub",
-  repo_need: "[PENDENTE: link do repositório no GitHub e do seu perfil no X.]",
   convite: "Se você já divide trabalho entre agentes de outro jeito, me conta como faz hoje.",
-  rodape: "Criada por Alison Cruz, BALISON · novembro de 2026. Projeto independente, sem vínculo oficial com o Orca."
+  rodape: "Criada por Alison Cruz, BALISON · dezembro de 2026. Projeto independente, sem vínculo oficial com o Orca."
 },
 en: {
   doc_titulo: "Orquestrar",
   rotulo: "A skill for Orca",
   titulo: "Several agents on one project, without stepping on each other",
-  lead: "You describe the work once. One agent asks what counts as done, splits it into tasks and hands each one to an Orca worker in its own copy of the project. It comes back with proof, and only what passed the tests goes into main.",
+  lead: "You describe the work once. One agent splits it into tasks, hands each one to an Orca worker in its own copy of the project and has another worker review it. Only what passes goes into main.",
   feito: "Built for " + ORCA + ", the app that runs several coding agents in parallel, each in its own worktree. It uses Orca's orchestration commands and does not work without it.",
   cta1: "See how to start",
   fig1: "A person works at a laptop. A line runs from the laptop to three other people, each at their own laptop and desk.",
@@ -1038,48 +1009,33 @@ en: {
   pr4: "In the end, you read every terminal, merge everything by hand and run the tests.",
   s2_rot: "How it works",
   s2_tit: "You talk to one agent. Orca runs the rest.",
-  s2_txt: "<code>main</code> is the official version of the project. Each worker works in a copy of it, and only tested work comes back.",
-  fig2: "Diagram: main is a horizontal line at the top. Three workers open copies from it. Workers 1 and 2 change code and come back to main, where the merge worker joins and tests them. Worker 3 only reads, and its copy closes without coming back. At the end of main, the finished result.",
-  f2_main: "main · official version", f2_abre: "each worker opens a copy", f2_w1: "worker 1 · changes code", f2_w2: "worker 2 · changes code", f2_w3: "worker 3 · read only", f2_junta: "merge: joins and tests, one at a time", f2_fecha: "closes without merging", f2_fim: "done",
-  c1: "<strong>You describe the work.</strong> The orchestrator asks until it knows what counts as done and shows the split in a short table before starting.",
-  c2: "<strong>Each worker works in its own copy</strong>, with the cheapest model that can handle the task. It gets up to 3 attempts. If that is not enough, it stops and reports.",
-  c3: "<strong>A merge worker brings the copies into main</strong> one at a time and runs the tests after each one.",
-  c4: "<strong>You get the report with proof:</strong> what is done, what is still open and what needs your approval. The copies are closed.",
+  s2_txt: "<code>main</code> is the official version of the project. Each worker works in a copy of it, and only what another worker reviewed comes back.",
+  fig2: "Diagram: main is a horizontal line at the top. Three workers open copies from it. Workers 1 and 2 change code, another worker reviews each one, and they come back to main, where the merge worker joins what was approved. Worker 3 only reads, and its copy closes without coming back. At the end of main, the finished result.",
+  f2_main: "main · official version", f2_abre: "each worker opens a copy", f2_w1: "worker 1 · changes code", f2_w2: "worker 2 · changes code", f2_w3: "worker 3 · read only", f2_conf: "another reviews", f2_junta: "merge of approved work", f2_fecha: "closes without merging", f2_fim: "done",
+  c1: "<strong>You call the skill and talk.</strong> The orchestrator reads Orca, shows your providers, models and quotas, suggests a starting setup and asks what you want to change and what you want done.",
+  c2: "<strong>Each worker works in its own copy</strong>, with a model that fits the task, and delivers with proof.",
+  c3: "<strong>Another worker reviews.</strong> What passes is merged the way you chose.",
+  c4: "<strong>You get the report:</strong> what is done, the proof, what is still open and what needs your approval.",
   s3_rot: "What changes",
   s3_tit: "You stop being the integrator",
-  b1_tit: "main only receives what passed the tests",
-  b1_txt: "Each worker can get things wrong in its own copy. A merge worker does the joining, one copy at a time, with the tests running after each step.",
-  b2_tit: "Each task goes to the cheapest model that solves it",
-  b2_txt: "Before each launch, the orchestrator checks in Orca which tools are installed and how much quota each one has left. You don't need to know any model names.",
-  b2_mais: "See the tier for each task type",
-  b3_tit: "You only decide what can't be undone",
-  b3_txt: "Push, deploy, deleting, using the most expensive model and adding a new model to the catalog wait for your approval. Everything else moves on its own.",
-  tab_label: "Task type, tier and effort",
-  th1: "Task type", th2: "Tier", th3: "Effort",
-  t1: "Lookup, reading, search, extraction",
-  t2: "Small code change, quick fix, quick test",
-  t3: "Screens, interface, reading images",
-  t4: "Merge and test suite",
-  t5: "Review and security check",
-  t6: "Deep research",
-  t7: "Large code, migration, risky integration",
-  t8: "Ambiguous decision, problem with no known solution",
-  barato: "cheap", inter: "mid", forte: "strong", topo: "top, with your approval",
-  s4_rot: "Proof",
-  s4_tit: "A real job, from request to report",
-  prova_need: "[PENDING: first real job with /orquestrar. How many workers, how long, how much quota, what failed and how it was fixed. Goes in after the test.]",
-  s5_rot: "Questions",
-  s5_tit: "Before you use it",
-  f1_q: "What if a worker gets it wrong?",
-  f1_a: "It gets up to 3 attempts in its own copy. If that is not enough, it stops, and the orchestrator brings the case to you. main is not touched.",
-  f2_q: "Will it burn my quota?",
-  f2_a: "The orchestrator starts with the cheapest tier and checks each tool's quota in Orca before launching. A tool at 100% of its weekly quota gets no workers.",
-  f3_q: "Can a worker go off script?",
-  f3_a: "Every task carries the rules in writing: touch only the files it was given, call no other agents, commit only in its own copy and never push. If it needs to decide scope, architecture or security, it asks first.",
-  f4_q: "Do I need to set anything up first?",
-  f4_a: "Only Orca and one agent tool you are signed in to. On first use, the orchestrator researches the tools and models you have and shows you the catalog before saving it.",
-  f5_q: "Does it work without Orca?",
-  f5_a: "No. The skill uses Orca's orchestration commands to create the copies, open the workers and exchange messages with them.",
+  b1_tit: "Whoever does the work doesn't review it",
+  b1_txt: "Another worker tries to reject each delivery. Only what passes gets merged.",
+  b2_tit: "The model fits the task",
+  b2_txt: "The orchestrator sees in Orca which models you have, reads on the official pages what each one is for, and proposes which are strong, medium and light. It tracks the 5-hour and weekly quota and respects the limit you set.",
+  b3_tit: "The rules are yours",
+  b3_txt: "The skill suggests a starting setup and asks if you want to change anything. Nothing is locked, and you can change it again whenever you like, just by saying so.",
+  tab_label: "What you choose and the starting suggestion",
+  b3_mais: "See the suggested setup",
+  th1: "You choose", th2: "Starting suggestion",
+  t1: "Model for each task", v1: "the lightest one that can do it",
+  t2: "Quota limit", v2: "80% of the 5 hours and 70% of the week",
+  t3: "Attempts per worker", v3: "3",
+  t4: "When they run out", v4: "ask you",
+  t5: "Who reviews", v5: "a worker from another provider, if you have one",
+  t6: "How it merges", v6: "a worker merges after the review",
+  t7: "What waits for your approval", v7: "the split, push, deploy and deleting",
+  t8: "Workers at the same time", v8: "3",
+  t9: "When to close the copies", v9: "after the merge, keeping the branches",
   s6_rot: "Get started",
   s6_tit: "Start with the next job you were going to split up",
   s6_txt: "The first time, pick something small so you can see the whole flow.",
@@ -1088,15 +1044,14 @@ en: {
   u3: "Open a conversation in the project and call the skill:",
   copiar: "Copy", copiado: "Copied",
   cta2: "Get the skill on GitHub",
-  repo_need: "[PENDING: link to the GitHub repository and to your X profile.]",
   convite: "If you already split work between agents some other way, tell me how you do it today.",
-  rodape: "Created by Alison Cruz, BALISON · November 2026. An independent project, not affiliated with Orca."
+  rodape: "Created by Alison Cruz, BALISON · December 2026. An independent project, not affiliated with Orca."
 },
 es: {
   doc_titulo: "Orquestrar",
   rotulo: "Skill para Orca",
   titulo: "Varios agentes en el mismo proyecto, sin que uno pise al otro",
-  lead: "Describes el trabajo una vez. Un agente pregunta qué cuenta como terminado, lo divide en tareas y entrega cada una a un worker de Orca, en su propia copia del proyecto. Vuelve con pruebas, y a main solo entra lo que pasó los tests.",
+  lead: "Describes el trabajo una vez. Un agente lo divide en tareas, entrega cada una a un worker de Orca en su propia copia del proyecto y hace que otro worker la revise. A main solo entra lo aprobado.",
   feito: "Hecha para " + ORCA + ", la app que ejecuta varios agentes de código en paralelo, cada uno en su worktree. Usa los comandos de orquestación de Orca y no funciona sin él.",
   cta1: "Ver cómo empezar",
   fig1: "Una persona trabaja en un portátil. Del portátil sale una línea que llega a tres personas, cada una en su portátil y su mesa.",
@@ -1108,48 +1063,33 @@ es: {
   pr4: "Al final, lees cada terminal, unes todo a mano y ejecutas los tests.",
   s2_rot: "Cómo funciona",
   s2_tit: "Hablas con un agente. Orca hace el resto.",
-  s2_txt: "<code>main</code> es la versión oficial del proyecto. Cada worker trabaja en una copia, y solo vuelve lo que se probó.",
-  fig2: "Diagrama: main es una línea horizontal arriba. Tres workers abren copias a partir de ella. Los workers 1 y 2 cambian código y vuelven a main, donde el worker de merge los une y los prueba. El worker 3 solo lee y su copia se cierra sin volver. Al final de main, el resultado listo.",
-  f2_main: "main · versión oficial", f2_abre: "cada worker abre una copia", f2_w1: "worker 1 · cambia código", f2_w2: "worker 2 · cambia código", f2_w3: "worker 3 · solo lee", f2_junta: "merge: une y prueba, de una en una", f2_fecha: "se cierra sin volver", f2_fim: "listo",
-  c1: "<strong>Describes el trabajo.</strong> El orquestador pregunta hasta saber qué cuenta como terminado y muestra la división en una tabla corta antes de empezar.",
-  c2: "<strong>Cada worker trabaja en su propia copia</strong>, con el modelo más barato que resuelve la tarea. Tiene hasta 3 intentos. Si no alcanza, para y avisa.",
-  c3: "<strong>Un worker de merge lleva las copias a main</strong> de una en una y ejecuta los tests en cada paso.",
-  c4: "<strong>Recibes el informe con pruebas:</strong> qué quedó listo, qué quedó abierto y qué espera tu aprobación. Las copias se cierran.",
+  s2_txt: "<code>main</code> es la versión oficial del proyecto. Cada worker trabaja en una copia, y solo vuelve lo que otro worker revisó.",
+  fig2: "Diagrama: main es una línea horizontal arriba. Tres workers abren copias a partir de ella. Los workers 1 y 2 cambian código, otro worker revisa cada uno y vuelven a main, donde el worker de merge une lo aprobado. El worker 3 solo lee y su copia se cierra sin volver. Al final de main, el resultado listo.",
+  f2_main: "main · versión oficial", f2_abre: "cada worker abre una copia", f2_w1: "worker 1 · cambia código", f2_w2: "worker 2 · cambia código", f2_w3: "worker 3 · solo lee", f2_conf: "otro revisa", f2_junta: "merge de lo aprobado", f2_fecha: "se cierra sin volver", f2_fim: "listo",
+  c1: "<strong>Llamas a la skill y conversas.</strong> El orquestador lee Orca, muestra tus proveedores, modelos y cuotas, sugiere una configuración inicial y pregunta qué quieres cambiar y qué quieres hacer.",
+  c2: "<strong>Cada worker trabaja en su propia copia</strong>, con un modelo que se ajusta a la tarea, y entrega con pruebas.",
+  c3: "<strong>Otro worker revisa.</strong> Lo aprobado se une como tú elegiste.",
+  c4: "<strong>Recibes el informe:</strong> qué quedó listo, las pruebas, qué quedó abierto y qué espera tu aprobación.",
   s3_rot: "Qué cambia",
   s3_tit: "Dejas de ser el integrador",
-  b1_tit: "main solo recibe lo que pasó los tests",
-  b1_txt: "Cada worker puede equivocarse en su propia copia. Quien une es un worker de merge, una copia por vez, con los tests corriendo en cada paso.",
-  b2_tit: "Cada tarea va al modelo más barato que la resuelve",
-  b2_txt: "Antes de cada lanzamiento, el orquestador comprueba en Orca qué herramientas están instaladas y cuánta cuota le queda a cada una. No necesitas saber el nombre de ningún modelo.",
-  b2_mais: "Ver el nivel de cada tipo de tarea",
-  b3_tit: "Solo decides lo que no tiene vuelta atrás",
-  b3_txt: "Push, deploy, borrar, usar el modelo más caro y añadir un modelo nuevo al catálogo esperan tu aprobación. Lo demás avanza solo.",
-  tab_label: "Tipo de tarea, nivel y esfuerzo",
-  th1: "Tipo de tarea", th2: "Nivel", th3: "Esfuerzo",
-  t1: "Consulta, lectura, búsqueda, extracción",
-  t2: "Código puntual, ajuste pequeño, test rápido",
-  t3: "Pantallas, interfaz, lectura de imágenes",
-  t4: "Merge y batería de tests",
-  t5: "Revisión y control de seguridad",
-  t6: "Investigación a fondo",
-  t7: "Código grande, migración, integración arriesgada",
-  t8: "Decisión ambigua, problema sin solución conocida",
-  barato: "barato", inter: "intermedio", forte: "fuerte", topo: "tope, con tu aprobación",
-  s4_rot: "Prueba",
-  s4_tit: "Un trabajo real, del pedido al informe",
-  prova_need: "[PENDIENTE: primer trabajo real con /orquestrar. Cuántos workers, cuánto tiempo, cuánta cuota, qué falló y cómo se resolvió. Entra después de la prueba.]",
-  s5_rot: "Dudas",
-  s5_tit: "Antes de usarla",
-  f1_q: "¿Y si un worker se equivoca?",
-  f1_a: "Tiene hasta 3 intentos en su propia copia. Si no lo resuelve, para, y el orquestador te trae el caso. main no se toca.",
-  f2_q: "¿Va a gastar mi cuota?",
-  f2_a: "El orquestador empieza por el nivel más barato y comprueba la cuota de cada herramienta en Orca antes de lanzar. Una herramienta con la cuota semanal al 100% no recibe workers.",
-  f3_q: "¿Un worker puede salirse de lo acordado?",
-  f3_a: "Cada tarea lleva las reglas por escrito: tocar solo los archivos permitidos, no llamar a otros agentes, hacer commit solo en su copia y nunca hacer push. Si tiene que decidir alcance, arquitectura o seguridad, pregunta antes.",
-  f4_q: "¿Tengo que preparar algo antes?",
-  f4_a: "Solo Orca y una herramienta de agente con sesión iniciada. En el primer uso, el orquestador investiga las herramientas y los modelos que tienes y te muestra el catálogo antes de guardarlo.",
-  f5_q: "¿Funciona sin Orca?",
-  f5_a: "No. La skill usa los comandos de orquestación de Orca para crear las copias, abrir los workers e intercambiar mensajes con ellos.",
+  b1_tit: "Quien hace no revisa",
+  b1_txt: "Otro worker intenta rechazar cada entrega. Solo se une lo aprobado.",
+  b2_tit: "El modelo se ajusta a la tarea",
+  b2_txt: "El orquestador ve en Orca los modelos que tienes, lee en las páginas oficiales para qué sirve cada uno y propone cuál es fuerte, medio y ligero. Sigue la cuota de 5 horas y la semanal y respeta el límite que tú pongas.",
+  b3_tit: "Las reglas son tuyas",
+  b3_txt: "La skill sugiere una configuración inicial y pregunta si quieres cambiar algo. Nada viene fijo, y puedes cambiarla cuando quieras con solo decirlo.",
+  tab_label: "Qué eliges tú y la sugerencia inicial",
+  b3_mais: "Ver la configuración sugerida",
+  th1: "Tú eliges", th2: "Sugerencia inicial",
+  t1: "Modelo de cada tarea", v1: "el más ligero que la resuelva",
+  t2: "Límite de cuota", v2: "80% de las 5 horas y 70% de la semana",
+  t3: "Intentos por worker", v3: "3",
+  t4: "Cuando se acaban", v4: "preguntarte",
+  t5: "Quién revisa", v5: "un worker de otro proveedor, si lo hay",
+  t6: "Cómo se une", v6: "un worker une después de la revisión",
+  t7: "Qué espera tu aprobación", v7: "la división, push, deploy y borrar",
+  t8: "Workers a la vez", v8: "3",
+  t9: "Cuándo cerrar las copias", v9: "después del merge, conservando las branches",
   s6_rot: "Empezar",
   s6_tit: "Empieza por el próximo trabajo que ibas a dividir",
   s6_txt: "La primera vez, elige algo pequeño para ver el flujo completo.",
@@ -1158,9 +1098,8 @@ es: {
   u3: "Abre una conversación en el proyecto y llama a la skill:",
   copiar: "Copiar", copiado: "Copiado",
   cta2: "Descargar la skill en GitHub",
-  repo_need: "[PENDIENTE: enlace al repositorio en GitHub y a tu perfil en X.]",
   convite: "Si ya repartes trabajo entre agentes de otra forma, cuéntame cómo lo haces hoy.",
-  rodape: "Creada por Alison Cruz, BALISON · noviembre de 2026. Proyecto independiente, sin vínculo oficial con Orca."
+  rodape: "Creada por Alison Cruz, BALISON · diciembre de 2026. Proyecto independiente, sin vínculo oficial con Orca."
 }
 };
 
