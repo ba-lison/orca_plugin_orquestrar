@@ -9,10 +9,14 @@ Os números dos limites de cota e do aviso de ritmo ficam em `limites.json`. A l
 | Modelos que só rodam com o sim | |
 | Modelo por tarefa | |
 | Ao bater no limite ou ficar sem leitura da cota | |
-| Tentativas por worker | |
+| Rodadas por entrega | |
 | Quando as tentativas acabam | |
 | Conferência | |
-| Merge | |
+| Entrevista (curta ou completa) | |
+| Entrega e tamanho do PR | |
+| Aprovação da equipe | |
+| Quem faz o merge e se espera o sim no chat | |
+| CI opcional | |
 | O que espera o sim | |
 | Workers ao mesmo tempo | |
 | Cópias de trabalho e branches | |

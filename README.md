@@ -1,11 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/capa-en-escuro.png">
-  <img src="assets/capa-en-claro.png" alt="Orquestrar · Several agents on one project, without stepping on each other" width="1280">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="assets/readme/capa-celular-escuro.png">
+  <source media="(max-width: 599px)" srcset="assets/readme/capa-celular-claro.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-escuro.png">
+  <img src="assets/readme/capa-claro.png" alt="Orquestrar · A team of agents in Orca. Two tasks leave one laptop and come together on the reviewer’s screen." width="1280">
 </picture>
 
 <h1 align="center">Orquestrar</h1>
 
-<p align="center">Running several coding agents at once usually ends with you merging their work by hand. With this <a href="https://orca.dev">Orca</a> skill, you describe the job once: one agent splits it, each worker codes in its own copy of the project, and only work that another worker reviewed reaches <code>main</code>.</p>
+<p align="center">Talk to one agent. It coordinates the team in Orca and shows you what worked.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Requires-Orca-2347B0?style=flat-square" alt="Requires Orca">
@@ -24,85 +26,83 @@
 
 ## About the project
 
-Running agents in parallel turns into your job:
+Orquestrar is a skill for people who use [Orca](https://orca.dev) to share work across AI agents. The agent you’re already talking to coordinates the team. You describe what you need and see the result in the same chat.
 
-- Two agents edit the same file and one undoes the other's work.
-- A one-line lookup goes to the most expensive model and eats the week's quota.
-- Worktrees stay open after the work is done and keep piling up.
-- In the end, you read every terminal, merge everything by hand and run the tests.
+First, the agent reads the project and asks only about decisions that are still open. Each question comes with a suggested answer. For a small change, you confirm a short summary. For larger projects, you approve a plain-language description of what you’ll be able to do (PRD). Another agent reviews the technical plan (SDD).
 
-Orquestrar is a skill for [Orca](https://orca.dev), the app that runs several coding agents in parallel, each in its own worktree. The agent you talk to becomes the orchestrator, whatever model it runs on: it asks, splits the work, picks a model for each task, demands proof and reports back. It writes no code itself. The workers do that. All you do is talk to it.
-
-What changes:
-
-- **Whoever does the work doesn't review it.** Another worker tries to reject each delivery. Only what passes gets merged.
-- **The model fits the task.** The orchestrator sees in Orca which models you have, reads on the official pages what each one is for, and proposes which are strong, medium and light. You don't need to know any model names.
-- **Quota has the limit you set.** It tracks each provider's 5-hour and weekly windows, when Orca reports them, and opens no new workers past the limit.
-- **The rules are yours.** The skill suggests a starting setup and asks if you want to change anything. Nothing is locked.
+Once you confirm, the coordinator assigns tasks. It checks the models and usage limits available in Orca before suggesting who should do what. Agents can work on different files in parallel. If two need to edit the same file, they take turns.
 
 ## Demo and features
 
+### Two tasks, one delivery
+
+Suppose you ask for this.
+
+> I want people who forget their password to be able to sign back in without asking for help.
+
+One agent handles emailing a reset link. Another builds the form for setting a new password. Those are two **tasks**. Together they make up a **sprint**, a short round of work that delivers something you can use.
+
+The team works on a separate copy called a *branch*. Once tests pass, the suggested workflow opens **one pull request (PR) per sprint**. The PR is the GitHub page where you can see the changes and the review.
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrama-en-escuro.png">
-    <img src="assets/diagrama-en-claro.png" alt="Diagram: main at the top; three workers open copies; workers 1 and 2 merge back after another worker reviews them; worker 3 only reads and closes without merging" width="900">
+    <source media="(max-width: 799px) and (prefers-color-scheme: dark)" srcset="assets/readme/sprint-celular-escuro.png">
+    <source media="(max-width: 799px)" srcset="assets/readme/sprint-celular-claro.png">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sprint-escuro.png">
+    <img src="assets/readme/sprint-claro.png" alt="Sprint diagram. Sending the link and resetting the password share one PR. Another agent tests signing in with the new password." width="900">
   </picture>
 </p>
 
-<sub>Diagram of the flow. It is not a screenshot of a real run.</sub>
+### A different agent checks the work
 
-1. **You call the skill.** The orchestrator reads Orca, shows your providers, models and quotas, suggests a starting setup and asks what you want to change and what you want done.
-2. **It splits the work.** A short table says who does each task, who reviews it and with which model.
-3. **Each worker works in its own copy** and delivers with proof: a test, a file or a screenshot.
-4. **Another worker reviews.** What passes is merged the way you chose.
-5. **You get the report:** what is done, the proof, what is still open and what needs your approval.
+An agent who didn’t build the feature tries the full password reset process. It checks whether the changes match your request and whether the tests would catch a mistake. Here’s an illustrative review.
 
-### What you choose
+> **Failed.** The email arrived and I reset the password, but I could use the same link a second time. The tests only covered the first use.
 
-In the first conversation, it shows this suggestion and asks if you want to change anything. You can accept it all, change one item or change everything, and change it again later just by saying so.
+The fix and the new test go into the same PR. Another agent checks the updated version. You get the results, outstanding issues and any decisions that still need your input.
 
-| You choose | Starting suggestion |
-| --- | --- |
-| Model for each task | the lightest one that can do it |
-| Quota limit | 80% of the 5 hours and 70% of the week |
-| Attempts per worker | 3 |
-| When they run out | ask you |
-| Who reviews | a worker from another provider, if you have one |
-| How it merges | a worker merges after the review |
-| What waits for your approval | the split, push, deploy and deleting |
-| Workers at the same time | 3 |
-| When to close the copies | after the merge, keeping the branches |
+### Who decides when a change goes in
 
-Your choices stay on your computer.
+A *merge* brings the change into the main version.
+
+- **Working solo?** The suggestion is a PR with no required approvals, where repository rules allow it. The account that opened the PR can’t approve it. Another agent posts the review as a comment, so you don’t need to click anything on GitHub.
+- **Working with a team?** The merge also waits for your designated reviewer’s approval.
+- **Working without GitHub?** A local branch takes the place of the PR. The review stays on your computer.
+
+You decide separately whether to confirm each merge in chat or let it happen automatically once checks pass. Project rules still apply. If the project allows you to skip a review and you do, the report says “not reviewed”.
+
+### Pick up where you left off or undo a change
+
+The `.memory/` folder keeps track of decisions, tasks and where you stopped. If your project already uses [Start](https://github.com/ba-lison/Start), Orquestrar reuses that memory and follows the project’s delivery rules. It also works on its own.
+
+To roll back, say “undo the last delivery”. The agent explains what will change and what can’t be undone, such as an email that’s already been sent. On GitHub, a new PR reverses the change without erasing history.
 
 ## Getting started
 
-1. Install [Orca](https://orca.dev) and sign in to at least one agent tool.
-2. Put this folder in your agent's skills folder. For Claude Code:
+1. Open [Orca](https://orca.dev) and connect at least one agent.
+2. Send your agent this installation request.
 
-   ```bash
-   git clone https://github.com/ba-lison/orca_plugin_orquestrar ~/.claude/skills/orquestrar
-   ```
+   > Install the Orquestrar skill from https://github.com/ba-lison/orca_plugin_orquestrar
 
-3. Open a conversation in your project and call the skill:
+3. Open a chat in your project folder and start with a small request.
 
-   ```text
-   /orquestrar
-   ```
+   > /orquestrar Change the button label from “Send” to “Send order” and check that the button still works.
 
-The first time, pick something small so you can see the whole flow. You fill in nothing: the orchestrator builds the catalog from the providers you have in Orca. One is enough. OpenCode and Gemini CLI are still experimental.
+4. Check the summary and suggested settings. Tell the agent what to change or confirm to get started.
+
+To install manually, [download the ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), extract it and place the folder containing `SKILL.md` in your agent’s skills directory under the name `orquestrar`.
 
 ## Documentation and help
 
-| Topic | Where to look |
-| --- | --- |
-| Full rules for the orchestrator and the workers | [SKILL.md](SKILL.md) |
-| Orca | [orca.dev](https://orca.dev) |
-| Bugs and suggestions | [Issues](https://github.com/ba-lison/orca_plugin_orquestrar/issues) |
+[Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md)
+
+Found a bug or have a suggestion? [Open an issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). Support for OpenCode and Gemini CLI is still experimental.
 
 ### Credits and third-party materials
 
 Orca is a separate open source project ([stablyai/orca](https://github.com/stablyai/orca)). Orquestrar is independent and has no affiliation with or endorsement from Orca.
+
+Interview inspired by Matt Pocock’s [Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling). Project workflow based on [Start](https://github.com/ba-lison/Start).
 
 ## Author and license
 
@@ -113,10 +113,12 @@ Distributed under the [MIT license](LICENSE).
 ---
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/assinatura-escuro.svg">
-    <img src="assets/assinatura-claro.svg" alt="Alison · BALISON" width="280">
-  </picture>
+  <a href="https://github.com/ba-lison">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-escuro.svg">
+      <img src="assets/readme/assinatura-claro.svg" alt="Alison · BALISON" width="110">
+    </picture>
+  </a>
   <br>
   <sub>Technology with a human touch.</sub>
 </p>

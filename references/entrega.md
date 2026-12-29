@@ -1,0 +1,45 @@
+# Entrega, conferência e volta
+
+## Antes de propor o fluxo
+
+Somente leitura. Veja instruções, `git status --short --branch`, principal real (normalmente `main`), alterações da pessoa, remotos sem expor credenciais, testes e automações. Se houver GitHub, confira visibilidade, destino, efeitos do envio, proteção da principal, regras aplicáveis, aprovações, fila e verificações exigidas. Consulte a branch, sua proteção e `repos/{owner}/{repo}/rules/branches/{branch}`. Um erro de acesso não prova que a branch está livre. Diga o que não verificou e não prometa integração automática. Nunca contorne uma regra nem altere configurações sem autorização específica.
+
+Explique em linguagem simples. A branch é uma cópia de trabalho. Um PR reúne numa página as mudanças de uma entrega, os testes e o parecer. A principal só recebe o resultado na hora de juntar (merge). Sugira GitHub Flow, uma branch curta por sprint a partir da principal, sem intermediária permanente.
+
+- **Sozinho no GitHub:** sugira **PR sem aprovação obrigatória** (0 aprovações exigidas), se permitido. A conta que abre não pode aprovar o próprio PR. Quando houver conferência, outro worker testa e deixa o veredito em comentário. A mesma conta pode juntar (self-merge). Comentário não conta como aprovação formal. Se houver aprovação obrigatória, avise antes e espere um revisor habilitado.
+- **Com equipe:** combine quem aprova. Espere a aprovação dessa pessoa sobre a versão atual e todas as demais exigidas. Confira no GitHub antes de integrar. Uma mensagem no chat não substitui a aprovação exigida lá.
+- **Sem GitHub:** a branch local faz o papel do PR. Registre o parecer ou a dispensa e a versão na memória. Sem Start, aplique o procedimento de registro local abaixo. Com equipe, combine como obter a aprovação da pessoa escolhida e registre a evidência. Um remoto diferente continua sendo envio externo.
+- **Chat:** escolha à parte. Depois das verificações e aprovações aplicáveis, pergunte antes do merge ou junte e relate, conforme combinado. Nunca presuma que trabalhar sozinho dispensa o sim no chat.
+- **CI opcional:** o GitHub roda os testes automaticamente a cada PR. Ofereça configurar se interessar. CI existente obrigatório continua valendo.
+
+## Uma sprint, uma entrega
+
+1. Depois do ok, parta da principal atualizada. Sem Git, combine a inicialização antes de criar um repositório. Não substitua arquivos locais, mesmo ignorados. Use uma branch por sprint, salvo escolha diferente permitida. Com Start, siga a unidade dele, inclusive quando for tarefa.
+2. Execute em sequência na cópia da sprint ou em paralelo em cópias auxiliares isoladas, sem arquivos em comum. Só um responsável reúne os resultados na branch da entrega, um por vez. Sem Start, um worker de integração incorpora os commits testados dos executores. Com Start, o coordenador verifica as mudanças entregues sem commit, aplica e salva só os arquivos autorizados. Não crie PR por auxiliar.
+3. Teste cada mudança antes do commit e o conjunto antes do PR. Código sem testes? Avise e proponha criar os testes do que vai mudar. Não abra PR de código sem teste passando. Para texto ou material visual, combine uma prova direta apropriada. Se falhar, corrija dentro do limite e repita. Não enfraqueça o teste.
+4. **Antes de cada envio**, inclusive correção, examine todos os commits que vão sair, histórico inicial se aplicável, mensagens, arquivos, memória, anexos, corpo do PR e comentários. Procure senhas, chaves de API, tokens e dados privados com verificador que oculte valores e revisão do conteúdo permitido. Nunca abra arquivos de credenciais. Se a busca falhar ou houver suspeita, não envie nem imprima o valor. Retirar no último commit não limpa os anteriores. Se já vazou, pare e avise. Verifique destino, efeitos e autorização para cada ação.
+5. Com GitHub, o worker designado (coordenador com Start) envia apenas a branch e abre o PR com resultado, como verificar, riscos e volta. Se a escolha for parar antes do PR, não envie. Na opção direta permitida, mantenha a branch de trabalho e a conferência combinada, pulando o PR. Nunca use a opção direta para escapar de proteção.
+
+## Conferência
+
+Se houver dispensa explícita válida, pule as três perguntas e o parecer e siga a regra de dispensa abaixo. Nos demais casos, passe a um worker que não participou da construção, em sessão limpa, apenas os critérios, a versão, a base e as provas. Sem defesa do executor. Prefira outro provedor autorizado. Se não houver, use a alternativa permitida e informe. Se faltar conferente exigido, pare. O teste usa cópia limpa e não muda o produto.
+
+1. Funciona no uso normal? Repita os testes e tente um caso próprio.
+2. Cumpre o pedido inteiro, sem extras? Compare o conjunto com a principal e o combinado.
+3. Os testes pegariam o erro? Faça uma contraprova isolada, por exemplo o teste novo contra a versão anterior. Mostre o resultado.
+
+Registre **APROVADO** ou **REPROVADO**, versão e base exatas, prova de cada resposta, gravidade e pendências. Uso normal quebrado, critério descumprido, mudança fora do escopo ou teste de fachada reprova. Caso raro vira pendência, salvo risco de dano grave ou irreversível. Pare diante de vazamento ou risco imediato. Prova incompleta não aprova. Peça a parte que falta ou outro conferente. Publique o parecer uma vez pelo responsável do projeto, no PR ou na memória local.
+
+- Se a pessoa dispensou a conferência para esse tipo de trabalho e o projeto permite, informe **não conferido**, sem inventar parecer. Os testes do executor, regras do repositório, aprovação da equipe e escolha de merge continuam valendo.
+- Cada versão entregue conta uma rodada, inclusive a primeira. Falha na prova do executor também consome uma tentativa dessa versão, sem contar duas vezes a mesma versão. Com Start use o contador dele. Sobrou rodada? Corrija no mesmo PR e teste de novo em sessão limpa. Com Start use novo par. Sem saldo, siga a escolha de encerramento ou escalada com seu limite explícito. Com uma tentativa, pare após a primeira reprovação. Nunca reinicie a contagem por trocar de worker ou de conversa. Reprovado não entra.
+
+## Parecer local sem mudar a versão
+
+Sem GitHub e sem Start, depois do teste grave o parecer ou a dispensa em `.memory/_rascunho/PARECER-<sha>-<rodada>.md` na pasta principal do projeto, fora da cópia temporária. Use nome único e não sobrescreva. Inclua base, versão, provas e aprovação da equipe quando aplicável. Antes de gravar, confirme que o Git ignora o arquivo. Se permitido, acrescente apenas `/.memory/_rascunho/PARECER-*.md` à exclusão local (`git rev-parse --git-path info/exclude`), preservando as regras existentes. Confira com `git check-ignore` e `git status`. Antes da prova, indique essa pasta no handoff. Na retomada, consulte o registro da versão e confirme o merge no Git. Na próxima entrega, incorpore o resumo ao handoff antes dos testes. Se o caminho já for rastreado, não puder ser ignorado ou estiver indisponível, use um registro local fora do repositório e informe onde ficou. Com Start, use o procedimento dele para o parecer e o commit limitado aos registros.
+
+## Juntar ou desfazer
+
+- Se a escolha for parar, informe onde a entrega espera. Se uma pessoa vai integrar, entregue o link ou a branch e confirme o resultado real antes de avançar. Para merge com sim, mostre o resultado e espere. Com autorização automática, informe depois. Respeite sempre os efeitos externos autorizados.
+- Confirme antes: destino, base atualizada, topo do PR ou da branch igual ao testado (com Start, só a exceção de registro descrita abaixo), autorizações válidas, verificações exigidas verdes, ausência de conflito, cópia limpa e volta viável. Sem parecer por dispensa, confira a versão testada pelo executor. Se o produto ou a base mudou, atualize a branch e repita os testes e aprovações afetados. Não ative filas ou integração automática que possam juntar outra combinação.
+- Um responsável por vez. Com GitHub, use `gh pr merge <n> --match-head-commit <sha>` com método permitido, sem forçar. Isso trava só o topo. Confira a principal imediatamente antes e depois. Localmente, integre a versão testada na principal limpa e confira o histórico. Confirme o merge real e teste o resultado integrado conforme combinado. Se outra mudança entrou junto, avise e peça teste independente do conjunto. Não faça commit na principal para atualizar a memória. Deixe o parecer fora do código testado. Com Start, siga a exceção dele para registros posteriores sem mudança de produto ou de critérios.
+- Para desfazer, identifique a entrega e o que depende dela. Explique o que não volta com o código, como dados ou mensagens enviadas. Se houver dúvida ou efeito irreversível, espere decisão. Se ainda não entrou, ofereça fechar sem apagar. Caso contrário, abra nova branch da principal e reverta com `git revert --no-commit -m 1 <merge>` para merge com dois pais, sem `-m` para squash, ou em ordem inversa para commits rebaseados. Preserve memória, regras e mudanças posteriores. Teste que o efeito saiu e o restante funciona. Passe pelo mesmo ciclo em novo PR (ou equivalente local). Nunca apague histórico nem force envio.
