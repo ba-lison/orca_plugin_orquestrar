@@ -1,11 +1,13 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/capa-pt-escuro.png">
-  <img src="assets/capa-pt-claro.png" alt="Orquestrar · Vários agentes no mesmo projeto, sem um pisar no outro" width="1280">
+  <source media="(max-width: 599px) and (prefers-color-scheme: dark)" srcset="assets/readme/capa-celular-pt-escuro.png">
+  <source media="(max-width: 599px)" srcset="assets/readme/capa-celular-pt-claro.png">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/readme/capa-pt-escuro.png">
+  <img src="assets/readme/capa-pt-claro.png" alt="Orquestrar · Uma equipe de agentes no Orca. De um computador saem duas tarefas que se encontram na tela de quem faz a conferência." width="1280">
 </picture>
 
 <h1 align="center">Orquestrar</h1>
 
-<p align="center">Rodar vários agentes de código ao mesmo tempo costuma terminar com você juntando o trabalho deles à mão. Com esta skill para o <a href="https://orca.dev">Orca</a>, você descreve o trabalho uma vez: um agente divide, cada worker programa na própria cópia do projeto, e só chega à <code>main</code> o que outro worker conferiu.</p>
+<p align="center">Você conversa com um agente. Ele coordena a equipe no Orca e mostra o que funcionou.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Requer-Orca-2347B0?style=flat-square" alt="Requer o Orca">
@@ -24,85 +26,83 @@
 
 ## Sobre o projeto
 
-Rodar agentes em paralelo vira trabalho seu:
+O Orquestrar é uma skill para quem usa o [Orca](https://orca.dev) e quer dividir o trabalho entre agentes de IA. O agente com quem você já está conversando coordena a equipe. Você diz o que precisa e confere o resultado na mesma conversa.
 
-- Dois agentes mexem no mesmo arquivo e um desfaz o que o outro fez.
-- Uma busca de uma linha vai para o modelo mais caro e gasta a cota da semana.
-- As worktrees continuam abertas depois que o trabalho acaba e vão se acumulando.
-- No fim, você lê cada terminal, junta tudo à mão e roda os testes.
+Primeiro, ele lê o projeto e pergunta só o que falta decidir. Cada pergunta vem com uma sugestão. Se o pedido for pequeno, basta confirmar um resumo. Se for maior, você aprova uma descrição do que vai conseguir fazer (PRD). Outro agente confere o plano técnico (SDD).
 
-O Orquestrar é uma skill para o [Orca](https://orca.dev), o app que roda vários agentes de código em paralelo, cada um na sua worktree. O agente com quem você conversa vira o orquestrador, seja qual for o modelo: pergunta, divide o trabalho, escolhe o modelo de cada tarefa, cobra as provas e relata. Ele não escreve código. Quem escreve são os workers. Você só conversa com ele.
-
-O que muda:
-
-- **Quem faz não confere.** Outro worker tenta reprovar cada entrega. Só o que passa é juntado.
-- **O modelo combina com a tarefa.** O orquestrador vê no Orca os modelos que você tem, lê nas páginas oficiais para que cada um serve e propõe quem é forte, médio e fraco. Você não precisa saber o nome de nenhum modelo.
-- **A cota tem o limite que você der.** Ele acompanha a janela de 5 horas e a da semana de cada provedor, quando o Orca informa, e não abre worker novo depois do limite.
-- **As regras são suas.** A skill sugere uma configuração inicial e pergunta se você quer mudar alguma coisa. Nada vem travado.
+Depois do seu ok, o orquestrador distribui as tarefas. Ele consulta os modelos e os limites de uso no Orca para sugerir quem faz cada parte. Agentes podem trabalhar ao mesmo tempo em arquivos diferentes. Se dois precisarem editar o mesmo arquivo, um espera o outro.
 
 ## Demonstração e recursos
 
+### Duas tarefas, uma entrega
+
+Imagine que você peça o seguinte.
+
+> Quero que quem esqueceu a senha consiga voltar a entrar sem pedir ajuda.
+
+Um agente cuida do envio do link por e-mail. Outro cria a tela para trocar a senha. São duas **tarefas**. Juntas, elas formam uma **sprint**, uma entrega curta que você já consegue usar.
+
+A equipe trabalha numa cópia separada, a *branch*. Quando os testes passam, a sugestão é abrir **um PR por sprint**. O PR é a página do GitHub que reúne as mudanças e o parecer de quem testou.
+
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/diagrama-pt-escuro.png">
-    <img src="assets/diagrama-pt-claro.png" alt="Diagrama: a main em cima; três workers abrem cópias; os workers 1 e 2 voltam depois que outro confere; o worker 3 só lê e fecha sem voltar" width="900">
+    <source media="(max-width: 799px) and (prefers-color-scheme: dark)" srcset="assets/readme/sprint-celular-pt-escuro.png">
+    <source media="(max-width: 799px)" srcset="assets/readme/sprint-celular-pt-claro.png">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/sprint-pt-escuro.png">
+    <img src="assets/readme/sprint-pt-claro.png" alt="Diagrama de uma sprint. Enviar o link e trocar a senha entram no mesmo PR. Outro agente testa o acesso com a nova senha." width="900">
   </picture>
 </p>
 
-<sub>Diagrama do fluxo. Não é captura de um uso real.</sub>
+### Quem fez o trabalho não confere o próprio resultado
 
-1. **Você chama a skill.** O orquestrador lê o Orca, mostra os seus provedores, os modelos e as cotas, sugere uma configuração inicial e pergunta o que você quer mudar e o que quer fazer.
-2. **Ele divide o trabalho.** Uma tabela curta diz quem faz, quem confere e com qual modelo.
-3. **Cada worker trabalha na própria cópia** e entrega com prova: teste, arquivo ou print.
-4. **Outro worker confere.** O que passa é juntado do jeito que você escolheu.
-5. **Você recebe o relato:** o que ficou pronto, a prova, o que ficou aberto e o que espera o seu sim.
+Um agente que não participou da implementação tenta recuperar a senha do começo ao fim. Ele confere se a mudança atende ao pedido e se os testes detectariam um erro. Veja um exemplo ilustrativo de parecer.
 
-### O que você escolhe
+> **Reprovado.** O link chegou e consegui trocar a senha, mas o mesmo link funcionou uma segunda vez. Os testes só cobriam o primeiro uso.
 
-Na primeira conversa, ele mostra esta sugestão e pergunta se você quer mudar alguma coisa. Dá para aceitar tudo, trocar um item ou trocar tudo, e mudar de novo depois, só falando.
+A correção e o teste novo entram no mesmo PR. Outro agente repete a conferência. Você recebe o resultado, o que ficou pendente e o que ainda precisa da sua decisão.
 
-| Você escolhe | Sugestão inicial |
-| --- | --- |
-| Modelo de cada tarefa | o mais fraco que dê conta |
-| Limite de cota | 80% das 5 horas e 70% da semana |
-| Tentativas de cada worker | 3 |
-| Quando elas acabam | perguntar a você |
-| Quem confere | um worker de outro provedor, se houver |
-| Como junta | um worker junta depois da conferência |
-| O que espera o seu sim | a divisão, push, deploy e apagar |
-| Workers ao mesmo tempo | 3 |
-| Quando fechar as cópias | depois do merge, mantendo as branches |
+### Quem decide quando a mudança entra
 
-As suas escolhas ficam só no seu computador.
+O *merge* é o momento em que a mudança entra na versão principal.
+
+- **Se você trabalha sozinho**, a sugestão é um PR sem aprovação obrigatória, se o repositório permitir. A mesma conta que abriu o PR não pode aprová-lo. Outro agente registra o parecer em comentário e você não precisa clicar no GitHub.
+- **Em equipe**, a integração também espera a aprovação da pessoa escolhida.
+- **Sem GitHub**, a cópia local faz o papel do PR. O parecer fica no computador.
+
+Você escolhe à parte se quer dar o último “sim” na conversa ou se pode juntar automaticamente depois das verificações. As regras do projeto continuam valendo. Se o projeto permitir e você dispensar a conferência, o relato indica “não conferido”.
+
+### Como continuar ou desfazer
+
+A pasta `.memory/` guarda o combinado, as tarefas e onde o trabalho parou. Se o projeto já usa o [Start](https://github.com/ba-lison/Start), o Orquestrar reaproveita essa memória e segue as regras de entrega do projeto. Também funciona sozinho.
+
+Para voltar atrás, diga “desfaz a última entrega”. O agente explica o que vai mudar e o que não dá para desfazer, como um e-mail já enviado. No GitHub, um novo PR reverte a mudança sem apagar o histórico.
 
 ## Começar a usar
 
-1. Instale o [Orca](https://orca.dev) e faça login em pelo menos uma ferramenta de agente.
-2. Coloque esta pasta na pasta de skills do seu agente. No Claude Code:
+1. Abra o [Orca](https://orca.dev) e conecte pelo menos um agente.
+2. Peça ao agente para instalar a skill com esta mensagem.
 
-   ```bash
-   git clone https://github.com/ba-lison/orca_plugin_orquestrar ~/.claude/skills/orquestrar
-   ```
+   > Instale a skill Orquestrar a partir de https://github.com/ba-lison/orca_plugin_orquestrar
 
-3. Abra uma conversa no projeto e chame a skill:
+3. Na pasta do projeto, abra uma conversa e faça um primeiro pedido pequeno.
 
-   ```text
-   /orquestrar
-   ```
+   > /orquestrar Troque o texto do botão “Enviar” por “Enviar pedido” e confira se ele continua funcionando.
 
-Na primeira vez, escolha algo pequeno, para ver o fluxo inteiro. Você não preenche nada: o orquestrador monta o catálogo com os provedores que você tem no Orca. Um só já basta. OpenCode e Gemini CLI ainda são experimentais.
+4. Confira o resumo e a configuração sugerida. Diga o que quer mudar ou confirme para começar.
+
+Se preferir instalar manualmente, [baixe o ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), extraia e coloque a pasta que contém `SKILL.md` na pasta de skills do seu agente com o nome `orquestrar`.
 
 ## Documentação e ajuda
 
-| Assunto | Onde consultar |
-| --- | --- |
-| Regras completas do orquestrador e dos workers | [SKILL.md](SKILL.md) |
-| Orca | [orca.dev](https://orca.dev) |
-| Erros e sugestões | [Issues](https://github.com/ba-lison/orca_plugin_orquestrar/issues) |
+[Instruções da skill](SKILL.md) · [Entrevista e memória](references/projeto.md) · [Revisão e entrega](references/entrega.md) · [Operação no Orca](references/orca.md)
+
+Encontrou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). O suporte ao OpenCode e ao Gemini CLI ainda é experimental.
 
 ### Créditos e materiais de terceiros
 
 O Orca é um projeto de código aberto separado ([stablyai/orca](https://github.com/stablyai/orca)). O Orquestrar é independente e não tem vínculo nem endosso do Orca.
+
+Entrevista inspirada em [Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), de Matt Pocock. Fluxo de projeto baseado no [Start](https://github.com/ba-lison/Start).
 
 ## Autoria e licença
 
@@ -113,10 +113,12 @@ Distribuído sob a [licença MIT](LICENSE).
 ---
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/assinatura-escuro.svg">
-    <img src="assets/assinatura-claro.svg" alt="Alison · BALISON" width="280">
-  </picture>
+  <a href="https://github.com/ba-lison">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/readme/assinatura-escuro.svg">
+      <img src="assets/readme/assinatura-claro.svg" alt="Alison · BALISON" width="110">
+    </picture>
+  </a>
   <br>
   <sub>Tecnologia com traço humano.</sub>
 </p>

@@ -364,18 +364,19 @@ svg.traco text { font: 400 15px var(--fonte-detalhe); fill: var(--texto-2); }
 
 /* diagrama do caminho */
 .fluxo { overflow-x: auto; }
-@media (max-width: 760px) { .fluxo { display: none; } } /* os passos logo abaixo dizem o mesmo */
 .fluxo svg { display: block; width: 100%; min-width: 680px; height: auto; }
+.fluxo .vertical { display:none; min-width:0; max-width:400px; }
+@media (max-width:760px) {
+  .fluxo svg:not(.vertical) { display:none; }
+  .fluxo .vertical { display:block; }
+}
 .fluxo path { fill: none; stroke: var(--texto); stroke-linecap: round; }
 .f-main { stroke-width: 4; }
 .f-ramo { stroke-width: 2; }
-.f-leitura { stroke-dasharray: 6 6; }
-.f-fecha { stroke-width: 2; }
 .f-no { fill: var(--fundo); stroke: var(--texto); stroke-width: 2; }
-.f-junta { fill: var(--texto); }
 .f-fim { fill: var(--destaque); }
-.fluxo text { font: 400 16px var(--fonte-detalhe); fill: var(--texto-2); }
-.fluxo text.f-forte { font-weight: 500; fill: var(--texto); }
+.fluxo text { font: 400 19px var(--fonte-texto); fill: var(--texto-2); }
+.fluxo text.f-forte { font-weight: 700; fill: var(--texto); }
 
 /* versão que convence */
 .acoes { margin-top: var(--esp-8); }
@@ -469,27 +470,40 @@ details[open] summary::after { content: "–"; }
 
 <section class="bloco" id="caminho"><div class="wrap">
   <div class="cab"><p class="rotulo" data-t="s2_rot"></p><h2 data-t="s2_tit"></h2><p data-t="s2_txt"></p></div>
-  <figure class="corpo fluxo" tabindex="0" role="group" data-t-label="fig2">
-    <svg viewBox="0 0 900 330" aria-hidden="true">
-      <path class="f-main" d="M20 70 H860"/>
-      <path class="f-ramo" d="M260 70 C300 70 300 150 340 150 H520 C560 150 560 70 600 70"/>
-      <path class="f-ramo" d="M300 70 C340 70 340 220 380 220 H640 C680 220 680 70 720 70"/>
-      <path class="f-ramo f-leitura" d="M340 70 C380 70 380 290 420 290 H600"/>
-      <circle class="f-no" cx="260" cy="70" r="6"/><circle class="f-no" cx="300" cy="70" r="6"/><circle class="f-no" cx="340" cy="70" r="6"/>
-      <circle class="f-no" cx="531" cy="148" r="6"/><circle class="f-no" cx="625" cy="220" r="6"/>
-      <circle class="f-junta" cx="600" cy="70" r="7"/><circle class="f-junta" cx="720" cy="70" r="7"/>
-      <path class="f-fecha" d="M592 282 L608 298 M608 282 L592 298"/>
-      <circle class="f-fim" cx="860" cy="70" r="8"/>
-      <text class="f-forte" x="20" y="48" data-t="f2_main"></text>
-      <text x="300" y="48" text-anchor="middle" data-t="f2_abre"></text>
-      <text x="386" y="140" data-t="f2_w1"></text>
-      <text x="440" y="210" data-t="f2_w2"></text>
-      <text x="531" y="174" text-anchor="middle" data-t="f2_conf"></text>
-      <text x="625" y="244" text-anchor="middle" data-t="f2_conf"></text>
-      <text x="460" y="280" data-t="f2_w3"></text>
-      <text x="660" y="48" text-anchor="middle" data-t="f2_junta"></text>
-      <text x="620" y="295" data-t="f2_fecha"></text>
-      <text x="860" y="104" text-anchor="end" class="f-forte" data-t="f2_fim"></text>
+  <figure class="corpo fluxo" role="img" data-t-label="fig2">
+    <svg viewBox="0 0 900 255" aria-hidden="true">
+      <path class="f-main" d="M20 55 H878"/>
+      <path class="f-ramo" d="M80 55 C130 55 111 171 174 171 H715 C783 171 762 55 830 55"/>
+      <circle class="f-no" cx="80" cy="55" r="6"/>
+      <circle class="f-no" cx="205" cy="171" r="7"/>
+      <circle class="f-no" cx="385" cy="171" r="7"/>
+      <circle class="f-no" cx="530" cy="171" r="7"/>
+      <circle class="f-no" cx="688" cy="171" r="7"/>
+      <circle class="f-fim" cx="830" cy="55" r="9"/>
+      <text class="f-forte" x="20" y="35" data-t="f2_main"></text>
+      <text x="450" y="106" text-anchor="middle" class="f-forte" data-t="f2_sprint"></text>
+      <text x="205" y="211" text-anchor="middle" data-t="f2_w1"></text>
+      <text x="385" y="211" text-anchor="middle" data-t="f2_w2"></text>
+      <text x="530" y="211" text-anchor="middle" class="f-forte" data-t="f2_pr"></text>
+      <text x="688" y="211" text-anchor="middle" data-t="f2_conf"></text>
+      <text x="830" y="35" text-anchor="middle" class="f-forte" data-t="f2_junta"></text>
+    </svg>
+    <svg class="vertical" viewBox="0 0 400 350" aria-hidden="true">
+      <path class="f-main" d="M24 18 V330"/>
+      <path class="f-ramo" d="M24 53 C24 85 99 70 99 114 V236 C99 280 24 265 24 297"/>
+      <circle class="f-no" cx="24" cy="53" r="6"/>
+      <circle class="f-no" cx="99" cy="115" r="6"/>
+      <circle class="f-no" cx="99" cy="155" r="6"/>
+      <circle class="f-no" cx="99" cy="195" r="6"/>
+      <circle class="f-no" cx="99" cy="235" r="6"/>
+      <circle class="f-fim" cx="24" cy="297" r="9"/>
+      <text x="48" y="34" class="f-forte" data-t="f2_main"></text>
+      <text x="124" y="80" class="f-forte" data-t="f2_sprint"></text>
+      <text x="124" y="121" data-t="f2_w1"></text>
+      <text x="124" y="161" data-t="f2_w2"></text>
+      <text x="124" y="201" class="f-forte" data-t="f2_pr"></text>
+      <text x="124" y="241" data-t="f2_conf"></text>
+      <text x="48" y="319" class="f-forte" data-t="f2_junta"></text>
     </svg>
   </figure>
   <ol class="passos">
@@ -535,7 +549,7 @@ details[open] summary::after { content: "–"; }
     <div class="codigo"><code>/orquestrar</code>
       <button type="button" class="copiar" data-copiar="/orquestrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg><span data-t="copiar"></span></button>
     </div>
-    <p class="acoes"><a class="botao" href="https://github.com/ba-lison/orca_plugin_orquestrar" data-t="cta2"></a></p>
+    <p class="acoes"><a class="botao" href="https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip" data-t="cta2"></a></p>
     <p class="convite" data-t="convite"></p>
     <p class="so-leitor" aria-live="polite" id="aviso"></p>
   </div>
@@ -919,7 +933,7 @@ details[open] summary::after { content: "–"; }
     var svgs = (raiz || document).querySelectorAll("svg.traco");
     var auto = [];
     svgs.forEach(function (s) { preparar(s); if (s.getAttribute("data-auto") === "nao") estadoFinal(s.__traco); else auto.push(s); });
-    if (!("IntersectionObserver" in window)) { auto.forEach(desenhar); return; }
+    if (reduzir || !("IntersectionObserver" in window)) { auto.forEach(desenhar); return; }
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); desenhar(e.target); } });
     }, { threshold: 0.35 });
@@ -943,7 +957,7 @@ pt: {
   doc_titulo: "Orquestrar",
   rotulo: "Skill para o Orca",
   titulo: "Vários agentes no mesmo projeto, sem um pisar no outro",
-  lead: "Você descreve o trabalho uma vez. Um agente divide em tarefas, entrega cada uma a um worker do Orca na própria cópia do projeto e manda outro worker conferir. Só entra na main o que passou.",
+  lead: "Quando vários agentes mexem no mesmo projeto, sobra para você juntar as partes. Com o Orquestrar, você combina o resultado na conversa. Os agentes do Orca dividem o trabalho e testam a entrega em conjunto.",
   feito: "Feita para o " + ORCA + ", o app que roda vários agentes de código em paralelo, cada um na sua worktree. Usa os comandos de orquestração dele e não funciona sem ele.",
   cta1: "Ver como começar",
   fig1: "Uma pessoa trabalha no notebook. Do notebook sai uma linha que chega a três pessoas, cada uma no próprio notebook e na própria mesa.",
@@ -951,42 +965,48 @@ pt: {
   s1_tit: "Rodar agentes em paralelo vira trabalho seu",
   pr1: "Dois agentes mexem no mesmo arquivo e um desfaz o que o outro fez.",
   pr2: "Uma busca de uma linha vai para o modelo mais caro e gasta a cota da semana.",
-  pr3: "As worktrees continuam abertas depois que o trabalho acaba e vão se acumulando.",
+  pr3: "Os agentes deixam cópias de trabalho abertas depois da entrega.",
   pr4: "No fim, você lê cada terminal, junta tudo à mão e roda os testes.",
   s2_rot: "Como funciona",
   s2_tit: "Você conversa com um agente. O Orca roda o resto.",
-  s2_txt: "A <code>main</code> é a versão oficial do projeto. Cada worker trabalha numa cópia dela, e só volta o que outro worker conferiu.",
-  fig2: "Diagrama: a main é uma linha horizontal em cima. Três workers abrem cópias a partir dela. Os workers 1 e 2 mudam código, outro worker confere cada um, e eles voltam para a main, onde o worker de merge junta o que foi aprovado. O worker 3 só lê e a cópia dele fecha sem voltar. No fim da main, o resultado pronto.",
-  f2_main: "main · versão oficial", f2_abre: "cada worker abre uma cópia", f2_w1: "worker 1 · muda código", f2_w2: "worker 2 · muda código", f2_w3: "worker 3 · só lê", f2_conf: "outro confere", f2_junta: "merge do que foi aprovado", f2_fecha: "fecha sem voltar", f2_fim: "pronto",
-  c1: "<strong>Você chama a skill e conversa.</strong> O orquestrador lê o Orca, mostra seus provedores, modelos e cotas, sugere uma configuração inicial e pergunta o que você quer mudar e o que quer fazer.",
-  c2: "<strong>Cada worker trabalha na própria cópia</strong>, com um modelo que combina com a tarefa, e entrega com prova.",
-  c3: "<strong>Outro worker confere.</strong> O que passa é juntado do jeito que você escolheu.",
-  c4: "<strong>Você recebe o relato:</strong> o que ficou pronto, a prova, o que ficou aberto e o que espera o seu sim.",
+  s2_txt: "Se um agente envia o link para recuperar a senha e outro cria a tela de troca, como saber se dá para usar os dois juntos? O Orquestrar reúne essas tarefas em uma entrega curta, chamada sprint. Você recebe o resultado do teste do começo ao fim. Uma sprint pode ter várias tarefas. A sugestão é abrir um único pedido de integração (PR) para a sprint. Essa página do GitHub reúne a mudança, os testes e o parecer antes de juntar tudo à versão principal.",
+  fig2: "Diagrama de uma sprint com duas tarefas, um PR, teste independente e integração na versão principal.",
+  f2_main: "Versão principal",
+  f2_sprint: "Sprint curta",
+  f2_w1: "Enviar o link",
+  f2_w2: "Trocar a senha",
+  f2_pr: "1 PR",
+  f2_conf: "Outro agente testa",
+  f2_junta: "Juntar",
+  c1: "Você confirma o pedido. O agente lê o projeto e pergunta só o que falta, com sugestões. Se o pedido for pequeno, basta confirmar o resumo.",
+  c2: "Em trabalhos maiores, você aprova em português simples o que será feito (PRD). Outro agente confere o plano técnico (SDD). A equipe divide o trabalho em sprints.",
+  c3: "Os testes precisam passar antes de abrir o PR. Outro agente testa a sprint inteira e confere se os testes pegariam um erro. Se reprovar, a correção volta ao mesmo PR.",
+  c4: "Você recebe o parecer e decide se quer ser consultado antes de juntar. Só entra a versão testada. Para desfazer uma sprint, peça na conversa. Um novo PR reverte a mudança e preserva o histórico.",
   s3_rot: "O que muda",
-  s3_tit: "Você deixa de ser o integrador",
-  b1_tit: "Quem faz não confere",
-  b1_txt: "Outro worker tenta reprovar cada entrega. Só o que passa é juntado.",
-  b2_tit: "O modelo combina com a tarefa",
-  b2_txt: "O orquestrador vê no Orca os modelos que você tem, lê nas páginas oficiais para que cada um serve e propõe quem é forte, médio e fraco. Ele acompanha a cota de 5 horas e a da semana e respeita o limite que você der.",
-  b3_tit: "As regras são suas",
-  b3_txt: "A skill sugere uma configuração inicial e pergunta se você quer mudar alguma coisa. Nada vem travado, e você muda de novo quando quiser, só falando.",
+  s3_tit: "Como a entrega entra no projeto",
+  b1_tit: "Quem aprova",
+  b1_txt: "Se você trabalha sozinho, a sugestão é um PR sem aprovação obrigatória, se o repositório permitir. A conta que abriu o PR não consegue aprová-lo. O outro agente registra o resultado em comentário. Você não precisa clicar no GitHub. Em equipe, a pessoa escolhida também precisa aprovar. Pedir seu sim no chat é uma escolha à parte.",
+  b2_tit: "O que muda fica na memória",
+  b2_txt: "Sem GitHub, uma cópia local (branch) faz o papel do PR. A pasta .memory/ guarda decisões, tarefas, sprints e onde o trabalho parou. Se você já usa o Start, valem a memória e as regras do projeto. O Orquestrar cuida dos agentes e das cotas e também funciona sem o Start.",
+  b3_tit: "Suas escolhas",
+  b3_txt: "A entrevista pode ser curta ou completa. Você pode rever as escolhas na conversa, respeitando as regras do projeto. A conferência pode ser dispensada quando o projeto permitir. Nesse caso, o relato diz “não conferido”.",
   tab_label: "O que você escolhe e a sugestão inicial",
   b3_mais: "Ver a configuração sugerida",
   th1: "Você escolhe", th2: "Sugestão inicial",
-  t1: "Modelo de cada tarefa", v1: "o mais fraco que dê conta",
+  t1: "Modelo de cada tarefa", v1: "o mais leve que dê conta",
   t2: "Limite de cota", v2: "80% das 5 horas e 70% da semana",
-  t3: "Tentativas de cada worker", v3: "3",
+  t3: "Rodadas por entrega", v3: "3",
   t4: "Quando elas acabam", v4: "perguntar a você",
   t5: "Quem confere", v5: "um worker de outro provedor, se houver",
-  t6: "Como junta", v6: "um worker junta depois da conferência",
-  t7: "O que espera o seu sim", v7: "a divisão, push, deploy e apagar",
+  t6: "Entrega", v6: "um PR por sprint curta",
+  t7: "O que espera o seu sim", v7: "Divisão, envio, integração, publicação e exclusão",
   t8: "Workers ao mesmo tempo", v8: "3",
   t9: "Quando fechar as cópias", v9: "depois do merge, mantendo as branches",
   s6_rot: "Começar",
   s6_tit: "Comece pelo próximo trabalho que você ia dividir",
-  s6_txt: "Na primeira vez, escolha algo pequeno, para ver o fluxo inteiro.",
+  s6_txt: "Antes de enviar, o agente procura senhas e chaves. Se não houver testes, ele propõe criar os necessários. Você pode usar CI para o GitHub repetir os testes a cada PR.",
   u1: "Instale o " + ORCA + " e faça login em pelo menos uma ferramenta de agente.",
-  u2: "Coloque a pasta <code>orquestrar</code> na pasta de skills do seu agente.",
+  u2: "<a href=\"https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip\">Baixe o ZIP</a>, extraia e renomeie a pasta para orquestrar. Coloque essa pasta na pasta de skills do seu agente.",
   u3: "Abra uma conversa no projeto e chame a skill:",
   copiar: "Copiar", copiado: "Copiado",
   cta2: "Baixar a skill no GitHub",
@@ -997,7 +1017,7 @@ en: {
   doc_titulo: "Orquestrar",
   rotulo: "A skill for Orca",
   titulo: "Several agents on one project, without stepping on each other",
-  lead: "You describe the work once. One agent splits it into tasks, hands each one to an Orca worker in its own copy of the project and has another worker review it. Only what passes goes into main.",
+  lead: "When several agents work on the same project, you often end up piecing their work together. With Orquestrar, you agree on the outcome in chat. Orca agents split the work and test the whole change.",
   feito: "Built for " + ORCA + ", the app that runs several coding agents in parallel, each in its own worktree. It uses Orca's orchestration commands and does not work without it.",
   cta1: "See how to start",
   fig1: "A person works at a laptop. A line runs from the laptop to three other people, each at their own laptop and desk.",
@@ -1005,42 +1025,48 @@ en: {
   s1_tit: "Running agents in parallel turns into your job",
   pr1: "Two agents edit the same file and one undoes the other's work.",
   pr2: "A one-line lookup goes to the most expensive model and eats the week's quota.",
-  pr3: "Worktrees stay open after the work is done and keep piling up.",
+  pr3: "Agents leave working copies open after delivery.",
   pr4: "In the end, you read every terminal, merge everything by hand and run the tests.",
   s2_rot: "How it works",
   s2_tit: "You talk to one agent. Orca runs the rest.",
-  s2_txt: "<code>main</code> is the official version of the project. Each worker works in a copy of it, and only what another worker reviewed comes back.",
-  fig2: "Diagram: main is a horizontal line at the top. Three workers open copies from it. Workers 1 and 2 change code, another worker reviews each one, and they come back to main, where the merge worker joins what was approved. Worker 3 only reads, and its copy closes without coming back. At the end of main, the finished result.",
-  f2_main: "main · official version", f2_abre: "each worker opens a copy", f2_w1: "worker 1 · changes code", f2_w2: "worker 2 · changes code", f2_w3: "worker 3 · read only", f2_conf: "another reviews", f2_junta: "merge of approved work", f2_fecha: "closes without merging", f2_fim: "done",
-  c1: "<strong>You call the skill and talk.</strong> The orchestrator reads Orca, shows your providers, models and quotas, suggests a starting setup and asks what you want to change and what you want done.",
-  c2: "<strong>Each worker works in its own copy</strong>, with a model that fits the task, and delivers with proof.",
-  c3: "<strong>Another worker reviews.</strong> What passes is merged the way you chose.",
-  c4: "<strong>You get the report:</strong> what is done, the proof, what is still open and what needs your approval.",
+  s2_txt: "If one agent sends a password reset link and another builds the reset form, how do you know they work together? Orquestrar groups those tasks into a short delivery called a sprint. You get the result of an end-to-end test. A sprint can contain several tasks. The suggested workflow uses one pull request (PR) per sprint. This GitHub page brings together the change, tests and review before the change joins the main version.",
+  fig2: "Diagram of two tasks in one sprint, one PR, an independent test and a merge into the main version.",
+  f2_main: "Main version",
+  f2_sprint: "Short sprint",
+  f2_w1: "Send the link",
+  f2_w2: "Reset password",
+  f2_pr: "1 PR",
+  f2_conf: "Another agent tests",
+  f2_junta: "Merge",
+  c1: "You confirm the request. The agent reads the project and asks only what’s missing, with a suggestion for each answer. For small changes, confirm a short summary.",
+  c2: "For larger projects, you approve a plain-language description of what to build (PRD). Another agent checks the technical plan (SDD). The team splits the work into sprints.",
+  c3: "Tests must pass before the PR opens. Another agent tests the full sprint and checks whether the tests would catch a mistake. Fixes stay on the same PR.",
+  c4: "You get the review and choose whether to be asked before merging. Only the tested version goes in. Ask in chat to undo a sprint. A new PR reverses the change and keeps the history.",
   s3_rot: "What changes",
-  s3_tit: "You stop being the integrator",
-  b1_tit: "Whoever does the work doesn't review it",
-  b1_txt: "Another worker tries to reject each delivery. Only what passes gets merged.",
-  b2_tit: "The model fits the task",
-  b2_txt: "The orchestrator sees in Orca which models you have, reads on the official pages what each one is for, and proposes which are strong, medium and light. It tracks the 5-hour and weekly quota and respects the limit you set.",
-  b3_tit: "The rules are yours",
-  b3_txt: "The skill suggests a starting setup and asks if you want to change anything. Nothing is locked, and you can change it again whenever you like, just by saying so.",
+  s3_tit: "How changes reach the main version",
+  b1_tit: "Who approves",
+  b1_txt: "If you work alone, the suggestion is a PR with no required approvals where the repository allows it. The account that opened the PR cannot approve it. Another agent posts the verdict in a comment. You don’t have to click anything on GitHub. On a team, the designated person must also approve. Confirmation in chat is a separate choice.",
+  b2_tit: "Pick up where you left off",
+  b2_txt: "Without GitHub, a local branch stands in for the PR. The .memory/ folder keeps decisions, tasks, sprints and the next step. If you use Start, its project rules and memory apply. Orquestrar manages workers and quotas and also works without Start.",
+  b3_tit: "Your choices",
+  b3_txt: "Choose a short or full interview. You can change your preferences in chat within the project’s rules. You can skip independent review where project rules allow it. The report then says “not reviewed”.",
   tab_label: "What you choose and the starting suggestion",
   b3_mais: "See the suggested setup",
   th1: "You choose", th2: "Starting suggestion",
   t1: "Model for each task", v1: "the lightest one that can do it",
   t2: "Quota limit", v2: "80% of the 5 hours and 70% of the week",
-  t3: "Attempts per worker", v3: "3",
+  t3: "Rounds per delivery", v3: "3",
   t4: "When they run out", v4: "ask you",
   t5: "Who reviews", v5: "a worker from another provider, if you have one",
-  t6: "How it merges", v6: "a worker merges after the review",
-  t7: "What waits for your approval", v7: "the split, push, deploy and deleting",
+  t6: "Delivery", v6: "one PR per short sprint",
+  t7: "What waits for your approval", v7: "Task split, push, merge, deployment and deletion",
   t8: "Workers at the same time", v8: "3",
   t9: "When to close the copies", v9: "after the merge, keeping the branches",
   s6_rot: "Get started",
   s6_tit: "Start with the next job you were going to split up",
-  s6_txt: "The first time, pick something small so you can see the whole flow.",
+  s6_txt: "The agent checks for passwords and keys before sending anything. If there are no tests, it offers to add them. Optional CI lets GitHub rerun the tests on every PR.",
   u1: "Install " + ORCA + " and sign in to at least one agent tool.",
-  u2: "Put the <code>orquestrar</code> folder in your agent's skills folder.",
+  u2: "<a href=\"https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip\">Download the ZIP</a>, extract it and rename the folder to orquestrar. Move it into your agent’s skills folder.",
   u3: "Open a conversation in the project and call the skill:",
   copiar: "Copy", copiado: "Copied",
   cta2: "Get the skill on GitHub",
@@ -1051,7 +1077,7 @@ es: {
   doc_titulo: "Orquestrar",
   rotulo: "Skill para Orca",
   titulo: "Varios agentes en el mismo proyecto, sin que uno pise al otro",
-  lead: "Describes el trabajo una vez. Un agente lo divide en tareas, entrega cada una a un worker de Orca en su propia copia del proyecto y hace que otro worker la revise. A main solo entra lo aprobado.",
+  lead: "Cuando varios agentes trabajan en el mismo proyecto, a menudo te toca unir las partes. Con Orquestrar, acuerdas el resultado en el chat. Los agentes de Orca se reparten el trabajo y prueban la entrega completa.",
   feito: "Hecha para " + ORCA + ", la app que ejecuta varios agentes de código en paralelo, cada uno en su worktree. Usa los comandos de orquestación de Orca y no funciona sin él.",
   cta1: "Ver cómo empezar",
   fig1: "Una persona trabaja en un portátil. Del portátil sale una línea que llega a tres personas, cada una en su portátil y su mesa.",
@@ -1059,42 +1085,48 @@ es: {
   s1_tit: "Ejecutar agentes en paralelo se convierte en tu trabajo",
   pr1: "Dos agentes tocan el mismo archivo y uno deshace lo que hizo el otro.",
   pr2: "Una búsqueda de una línea va al modelo más caro y gasta la cuota de la semana.",
-  pr3: "Las worktrees siguen abiertas cuando el trabajo termina y se van acumulando.",
+  pr3: "Los agentes dejan copias de trabajo abiertas tras la entrega.",
   pr4: "Al final, lees cada terminal, unes todo a mano y ejecutas los tests.",
   s2_rot: "Cómo funciona",
   s2_tit: "Hablas con un agente. Orca hace el resto.",
-  s2_txt: "<code>main</code> es la versión oficial del proyecto. Cada worker trabaja en una copia, y solo vuelve lo que otro worker revisó.",
-  fig2: "Diagrama: main es una línea horizontal arriba. Tres workers abren copias a partir de ella. Los workers 1 y 2 cambian código, otro worker revisa cada uno y vuelven a main, donde el worker de merge une lo aprobado. El worker 3 solo lee y su copia se cierra sin volver. Al final de main, el resultado listo.",
-  f2_main: "main · versión oficial", f2_abre: "cada worker abre una copia", f2_w1: "worker 1 · cambia código", f2_w2: "worker 2 · cambia código", f2_w3: "worker 3 · solo lee", f2_conf: "otro revisa", f2_junta: "merge de lo aprobado", f2_fecha: "se cierra sin volver", f2_fim: "listo",
-  c1: "<strong>Llamas a la skill y conversas.</strong> El orquestador lee Orca, muestra tus proveedores, modelos y cuotas, sugiere una configuración inicial y pregunta qué quieres cambiar y qué quieres hacer.",
-  c2: "<strong>Cada worker trabaja en su propia copia</strong>, con un modelo que se ajusta a la tarea, y entrega con pruebas.",
-  c3: "<strong>Otro worker revisa.</strong> Lo aprobado se une como tú elegiste.",
-  c4: "<strong>Recibes el informe:</strong> qué quedó listo, las pruebas, qué quedó abierto y qué espera tu aprobación.",
+  s2_txt: "Si un agente envía el enlace para recuperar la contraseña y otro crea el formulario, ¿cómo sabes si funcionan juntos? Orquestrar agrupa esas tareas en una entrega corta llamada sprint. Recibes el resultado de la prueba de principio a fin. Un sprint puede incluir varias tareas. La propuesta es abrir una sola solicitud de integración (PR) por sprint. Esa página de GitHub reúne el cambio, las pruebas y la revisión antes de incorporar el resultado a la versión principal.",
+  fig2: "Diagrama de un sprint con dos tareas, un PR, una prueba independiente y la integración en la versión principal.",
+  f2_main: "Versión principal",
+  f2_sprint: "Sprint corto",
+  f2_w1: "Enviar el enlace",
+  f2_w2: "Cambiar la clave",
+  f2_pr: "1 PR",
+  f2_conf: "Otro agente prueba",
+  f2_junta: "Integrar",
+  c1: "Confirmas el pedido. El agente lee el proyecto y pregunta solo lo que falta, con una sugerencia por pregunta. Para un cambio pequeño basta con confirmar el resumen.",
+  c2: "En proyectos grandes, apruebas una descripción en lenguaje sencillo de lo que se hará (PRD). Otro agente revisa el plan técnico (SDD). El equipo divide el trabajo en sprints.",
+  c3: "Las pruebas deben pasar antes de abrir el PR. Otro agente prueba el sprint completo y comprueba si las pruebas detectarían un error. Las correcciones van al mismo PR.",
+  c4: "Recibes el informe y decides si quieres que te pregunten antes de integrar. Solo se incorpora la versión probada. Para deshacer un sprint, pídelo en el chat. Un nuevo PR revierte el cambio y conserva el historial.",
   s3_rot: "Qué cambia",
-  s3_tit: "Dejas de ser el integrador",
-  b1_tit: "Quien hace no revisa",
-  b1_txt: "Otro worker intenta rechazar cada entrega. Solo se une lo aprobado.",
-  b2_tit: "El modelo se ajusta a la tarea",
-  b2_txt: "El orquestador ve en Orca los modelos que tienes, lee en las páginas oficiales para qué sirve cada uno y propone cuál es fuerte, medio y ligero. Sigue la cuota de 5 horas y la semanal y respeta el límite que tú pongas.",
-  b3_tit: "Las reglas son tuyas",
-  b3_txt: "La skill sugiere una configuración inicial y pregunta si quieres cambiar algo. Nada viene fijo, y puedes cambiarla cuando quieras con solo decirlo.",
+  s3_tit: "Cómo se integran los cambios",
+  b1_tit: "Quién aprueba",
+  b1_txt: "Si trabajas por tu cuenta, se sugiere un PR sin aprobación obligatoria cuando el repositorio lo permita. La cuenta que abre el PR no puede aprobarlo. Otro agente deja el resultado en un comentario. No tienes que hacer clic en GitHub. En equipo, la persona elegida también debe aprobar. Pedir tu confirmación en el chat es una decisión aparte.",
+  b2_tit: "Retoma el trabajo donde lo dejaste",
+  b2_txt: "Sin GitHub, una rama local sustituye al PR. La carpeta .memory/ guarda decisiones, tareas, sprints y el punto de partida para continuar. Si usas Start, se respetan la memoria y las reglas del proyecto. Orquestrar gestiona los agentes y las cuotas y también funciona sin Start.",
+  b3_tit: "Tus decisiones",
+  b3_txt: "Elige una entrevista corta o completa. Puedes cambiar tus preferencias en el chat según las reglas del proyecto. Puedes omitir la revisión independiente si el proyecto lo permite. El informe indicará «sin revisar».",
   tab_label: "Qué eliges tú y la sugerencia inicial",
   b3_mais: "Ver la configuración sugerida",
   th1: "Tú eliges", th2: "Sugerencia inicial",
   t1: "Modelo de cada tarea", v1: "el más ligero que la resuelva",
   t2: "Límite de cuota", v2: "80% de las 5 horas y 70% de la semana",
-  t3: "Intentos por worker", v3: "3",
+  t3: "Rondas por entrega", v3: "3",
   t4: "Cuando se acaban", v4: "preguntarte",
   t5: "Quién revisa", v5: "un worker de otro proveedor, si lo hay",
-  t6: "Cómo se une", v6: "un worker une después de la revisión",
-  t7: "Qué espera tu aprobación", v7: "la división, push, deploy y borrar",
+  t6: "Entrega", v6: "un PR por sprint corto",
+  t7: "Qué espera tu aprobación", v7: "Reparto, envío, integración, publicación y eliminación",
   t8: "Workers a la vez", v8: "3",
   t9: "Cuándo cerrar las copias", v9: "después del merge, conservando las branches",
   s6_rot: "Empezar",
   s6_tit: "Empieza por el próximo trabajo que ibas a dividir",
-  s6_txt: "La primera vez, elige algo pequeño para ver el flujo completo.",
+  s6_txt: "Antes de enviar, el agente busca contraseñas y claves. Si faltan pruebas, propone crearlas. Con CI, GitHub puede repetir las pruebas en cada PR.",
   u1: "Instala " + ORCA + " e inicia sesión en al menos una herramienta de agente.",
-  u2: "Pon la carpeta <code>orquestrar</code> en la carpeta de skills de tu agente.",
+  u2: "<a href=\"https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip\">Descarga el ZIP</a>, descomprímelo y cambia el nombre de la carpeta a orquestrar. Colócala en la carpeta de skills de tu agente.",
   u3: "Abre una conversación en el proyecto y llama a la skill:",
   copiar: "Copiar", copiado: "Copiado",
   cta2: "Descargar la skill en GitHub",
