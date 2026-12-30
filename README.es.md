@@ -34,7 +34,7 @@ Cuando das el visto bueno, el coordinador propone quién se encarga de cada part
 
 Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el coordinador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
 
-En el **flujo controlado**, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento.
+En el [**flujo controlado**](references/fluxo.md), que es opcional, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento. En este modo trabaja un agente a la vez. Requiere Node.js 22 o posterior y una copia local de Git registrada en Orca y sin cambios pendientes.
 
 ## Demostración y funciones
 
@@ -98,7 +98,9 @@ Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lis
 
 ## Documentación y ayuda
 
-[Instrucciones de la skill](SKILL.md) · [Entrevista y memoria](references/projeto.md) · [Revisión y entrega](references/entrega.md) · [Uso de Orca](references/orca.md) · [Coordinación de la sprint](references/coordenacao.md)
+[Instrucciones de la skill](SKILL.md) · [Entrevista y memoria](references/projeto.md) · [Revisión y entrega](references/entrega.md) · [Uso de Orca](references/orca.md) · [Coordinación del sprint](references/coordenacao.md) · [Flujo controlado](references/fluxo.md)
+
+Estas guías están en portugués. El agente responde en tu idioma.
 
 ¿Encontraste un error o tienes una sugerencia? [Abre una issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). La compatibilidad con OpenCode y Gemini CLI aún es experimental.
 

@@ -34,7 +34,7 @@ Depois do seu ok, o orquestrador sugere quem faz cada parte. Se você autorizar 
 
 Agentes podem trabalhar ao mesmo tempo em arquivos diferentes. Se uma tarefa depende de outra, o orquestrador confere o resultado antes de liberar a próxima. Se a conversa cair, ele verifica o que já aconteceu antes de repetir uma ação.
 
-No **fluxo controlado**, a tarefa principal fica aberta durante as correções. O programa roda os testes e só libera a entrega com o parecer de outro agente sobre a versão testada. Você pode pedir o histórico de cada tentativa.
+No [**fluxo controlado**](references/fluxo.md), que é opcional, a tarefa principal fica aberta durante as correções. O programa roda os testes e só libera a entrega com a aprovação de outro agente para a versão testada. Você pode pedir o histórico de cada tentativa. Nesse modo, trabalha um agente por vez. Ele exige Node.js 22 ou mais recente e uma cópia local do Git registrada no Orca e sem mudanças pendentes.
 
 ## Demonstração e recursos
 
@@ -71,7 +71,7 @@ O *merge* é o momento em que a mudança entra na versão principal.
 
 - **Se você trabalha sozinho**, a sugestão é um PR sem aprovação obrigatória, se o repositório permitir. A mesma conta que abriu o PR não pode aprová-lo. Outro agente registra o parecer em comentário e você não precisa clicar no GitHub.
 - **Em equipe**, a integração também espera a aprovação da pessoa escolhida.
-- **Sem GitHub**, a cópia local faz o papel do PR. O parecer fica no computador.
+- **Sem GitHub**, uma branch local faz o papel do PR. O parecer fica no computador.
 
 Você escolhe à parte se quer dar o último “sim” na conversa ou se pode juntar automaticamente depois das verificações. As regras do projeto continuam valendo. Se o projeto permitir e você dispensar a conferência, o relato indica “não conferido”.
 
@@ -98,7 +98,7 @@ Se preferir instalar manualmente, [baixe o ZIP](https://github.com/ba-lison/orca
 
 ## Documentação e ajuda
 
-[Instruções da skill](SKILL.md) · [Entrevista e memória](references/projeto.md) · [Revisão e entrega](references/entrega.md) · [Operação no Orca](references/orca.md) · [Coordenação da sprint](references/coordenacao.md)
+[Instruções da skill](SKILL.md) · [Entrevista e memória](references/projeto.md) · [Revisão e entrega](references/entrega.md) · [Operação no Orca](references/orca.md) · [Coordenação da sprint](references/coordenacao.md) · [Fluxo controlado](references/fluxo.md)
 
 Encontrou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). O suporte ao OpenCode e ao Gemini CLI ainda é experimental.
 

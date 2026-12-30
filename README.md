@@ -34,7 +34,7 @@ Once you confirm, the coordinator suggests who should do what. If you enable aut
 
 Agents can work on different files in parallel. If one task depends on another, the coordinator checks the first result before starting the next task. After an interruption, it checks what already happened before repeating an action.
 
-In the **controlled workflow**, the main task stays open during fixes. The tool runs the tests and requires another agent to approve the tested version before the work can move forward. You can ask for the history of each attempt.
+In the optional [**controlled workflow**](references/fluxo.md), the main task stays open during fixes. The tool runs the tests and requires another agent to approve the tested version before the work can move forward. You can ask for the history of each attempt. This mode runs one agent at a time. It needs Node.js 22 or later and a local Git copy that is registered in Orca and has no pending changes.
 
 ## Demo and features
 
@@ -98,7 +98,9 @@ To install manually, [download the ZIP](https://github.com/ba-lison/orca_plugin_
 
 ## Documentation and help
 
-[Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md) · [Sprint coordination](references/coordenacao.md)
+[Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md) · [Sprint coordination](references/coordenacao.md) · [Controlled workflow](references/fluxo.md)
+
+These guides are written in Portuguese. The agent replies in your language.
 
 Found a bug or have a suggestion? [Open an issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). Support for OpenCode and Gemini CLI is still experimental.
 
