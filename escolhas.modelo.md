@@ -8,6 +8,8 @@ Os números dos limites de cota e do aviso de ritmo ficam em `limites.json`. A l
 | --- | --- |
 | Modelos que só rodam com o sim | |
 | Modelo por tarefa | |
+| Prioridade entre folga e renovação, margem a reservar e conta autorizada | |
+| Fluxo controlado por sprint quando compatível | |
 | Seleção automática e alternativas permitidas por papel | |
 | Ao bater no limite ou ficar sem leitura da cota | |
 | Rodadas por entrega | |
