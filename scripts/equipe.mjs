@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {realpathSync} from 'node:fs';
-import {exigir, hash, texto, relato} from './roteiro.mjs';
+import {exigir, hash, parecer, relato} from './roteiro.mjs';
 
 export function orca(acao, args = [], input) {
   const cmd = process.env.ORCA_CLI_COMMAND || 'orca';
@@ -38,6 +38,8 @@ export function instrucao(s) {
   const regra = 'Siga as instruções do projeto. Não abra outros agentes, acesse segredos, mude de branch, envie, publique, integre ou altere o roteiro. Em dúvida, use ask. Retorne o corpo de worker_done como JSON puro, sem bloco de código. Envie o JSON por --body-file - via entrada padrão UTF-8 para preservar as aspas no Windows. Não use --body com JSON embutido na linha de comando. ';
   if (s.etapa === 'planejar')
     return [objetivo, regra, 'Planeje em leitura, sem alterações. Formato {"plano":"passos e provas"}'].join('\n');
+  if (s.etapa === 'executar' && s.complemento)
+    return [objetivo,regra,'Somente leitura da versão '+s.topo+'. Sem editar nem criar commit. Repita o teste e informe {"prova":"comando executado e resultado real"}.',JSON.stringify(p.comando)].join('\n');
   if (s.etapa === 'executar')
     return [objetivo, regra, 'Implemente só nos arquivos indicados, teste, faça commit local apenas deles se passar. Deixe a pasta limpa. Informe {"prova":"teste e resultado"}. Se o teste falhar, não faça commit e relate a falha.',
       'Teste: '+JSON.stringify(p.comando),'Plano: '+(s.desenho || 'direto'),
@@ -101,6 +103,11 @@ export function resultado(s,h) {
   exigir(efetivo?.agent === h.agente,'Provedor divergente.');
   const r = JSON.parse(t.result);
   exigir(r.provenance === 'worker_report' && r.outcome === 'succeeded' && r.reportedBy === w.terminal &&
-    texto(r.body) && !s.historico.some(item => item.autor === w.terminal), 'Relato ausente ou sessão reutilizada.');
-  return {autor:w.terminal,operacao:r.outcome,recibo:hash(t.result),resposta:relato(r.body,h.papel)};
+    !s.historico.some(item => item.autor === w.terminal), 'Relato ausente ou sessão reutilizada.');
+  const recibo = {autor:w.terminal,operacao:r.outcome,recibo:hash(t.result)};
+  try {
+    const resposta = relato(r.body,h.papel);
+    if (h.papel === 'revisar') parecer(resposta,s.base,s.topo);
+    return {...recibo,resposta};
+  } catch { return {...recibo,incompleto:true}; }
 }

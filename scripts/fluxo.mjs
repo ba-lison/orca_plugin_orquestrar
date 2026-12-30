@@ -53,8 +53,8 @@ function inicio(arquivo,aceito,run) {
 function resumo(s) {
   return {codigo:s.codigo,entrega:s.tarefa,etapa:s.etapa,motivo:s.motivo,rodada:s.rodada,
     base:s.base,versao:s.topo,pendencias:s.pendencias,externo:s.externo,
-    historico:s.historico.map(({papel,rodada,tarefa,dispatch,inicio,fim,operacao,resposta,saida,versao}) =>
-      ({papel,rodada,tarefa,dispatch,inicio,fim,operacao,veredito:resposta?.veredito,saida,versao}))};
+    historico:s.historico.map(({papel,rodada,tarefa,dispatch,inicio,fim,operacao,resposta,saida,versao,incompleto}) =>
+      ({papel,rodada,tarefa,dispatch,inicio,fim,operacao,veredito:resposta?.veredito,saida,versao,incompleto}))};
 }
 
 function testar(s,salvar) {
@@ -131,7 +131,16 @@ function avancar(s,salvar) {
     const h = s.historico.at(-1);
     const r = resultado(s,h);
     if (!r) return;
-    const head = conferir(s,h.papel === 'executar');
+    const head = conferir(s,h.papel === 'executar' && !s.complemento);
+    if (r.incompleto) {
+      Object.assign(h,r,{fim:Date.now(),versao:head});
+      s.topo = head;
+      s.anterior = h.tarefa;
+      s.motivo = 'Relato incompleto ou de outra versão. Verifique a evidência original.';
+      s.etapa = s.complemento?'retida':'incompleta';
+      return;
+    }
+    s.complemento = null;
     const resp = r.resposta;
     if (h.papel === 'planejar') {
       s.desenho = resp.plano;
@@ -157,9 +166,10 @@ function avancar(s,salvar) {
   conferir(s);
   if (s.etapa === 'testar') return testar(s,salvar);
   exigir(['planejar','executar','revisar'].includes(s.etapa),'Não há etapa automática disponível.');
+  if (s.etapa === 'revisar') exigir(s.teste === s.topo,'O teste não corresponde à versão.');
   const op = selecionar(s);
   const h = {...op,papel:s.etapa,rodada:s.rodada,inicio:Date.now(),
-    titulo:'Orquestrar/'+s.codigo+'/'+s.etapa+'/'+s.rodada};
+    titulo:'Orquestrar/'+s.codigo+'/'+s.etapa+'/'+s.rodada+(s.complemento?'/prova':'')};
   s.historico.push(h);
   s.etapa = 'disparando';
   salvar();
@@ -221,6 +231,15 @@ function fluxo() {
         if (s.tarefa && !['criando','fechando'].includes(s.etapa)) exigir(tarefas(s).some(t => t.id === s.tarefa &&
           t.status === 'blocked'),'A tarefa principal mudou. Verifique o Orca.');
         if (acao === 'avancar') avancar(s,salvar);
+        else if (acao === 'complementar') {
+          const h = s.historico.at(-1);
+          exigir(s.etapa === 'incompleta' && h.incompleto && a === h.dispatch && b === s.topo,
+            'Confirme o relato incompleto e a versão atual.');
+          s.complemento = a;
+          s.motivo = null;
+          s.etapa = h.papel;
+          avancar(s,salvar);
+        }
         else if (acao === 'retentar') retentar(s,salvar);
         else if (acao === 'retestar') {
           exigir(s.etapa === 'teste interrompido' && a === s.codigo && b === s.topo,'Confirme o fim do processo e a versão do teste interrompido.');

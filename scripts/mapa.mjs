@@ -2,16 +2,16 @@
 export function mapa(s) {
   const termos = {planejar:'Planejamento',executar:'Implementação',teste:'Testes',revisar:'Conferência',
     criar:'Preparação',criando:'Preparação',armada:'Aguardando origem',disparando:'Iniciando',
-    aguardando:'Em andamento',testar:'Testes',decidir:'Aguarda decisão',retida:'Retida',pronta:'Pronta para envio',
+    aguardando:'Em andamento',testar:'Testes',decidir:'Aguarda decisão',retida:'Retida',incompleta:'Prova incompleta',pronta:'Pronta para envio',
     abrindo:'Confirmando envio',acompanhar:'Em acompanhamento',fechando:'Encerrando',cancelando:'Cancelando',
     concluida:'Concluída',cancelada:'Cancelada'};
   const titulo = k => Object.hasOwn(termos,k)?termos[k]:'Interrompida';
   const curto = sha => /^[a-f0-9]{40,64}$/.test(sha)?sha.slice(0,8):'—';
   const duracao = h => h.fim?Math.max(1,Math.round((h.fim-h.inicio)/1000))+' s':'—';
   function cartao(h) {
-    const falha = h.operacao === 'failed' || h.saida > 0 || h.veredito === 'REPROVADO';
+    const falha = h.incompleto || h.operacao === 'failed' || h.saida > 0 || h.veredito === 'REPROVADO';
     const classe = !h.fim?'pendente':falha?'falha':'ok';
-    const rotulo = !h.fim?'Sem conclusão':falha?(h.veredito?'Reprovada':'Falhou'):
+    const rotulo = h.incompleto?'Prova incompleta':!h.fim?'Sem conclusão':falha?(h.veredito?'Reprovada':'Falhou'):
       h.veredito === 'APROVADO'?'Aprovada':h.saida === 0?'Passaram':'Entregue';
     return `<li class="${classe}"><b>${titulo(h.papel)}</b><strong>${rotulo}</strong><small>${duracao(h)}</small></li>`;
   }
