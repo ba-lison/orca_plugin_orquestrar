@@ -53,6 +53,23 @@ export function parecer(r, base, versao) {
   return r;
 }
 
+export function relato(corpo, papel) {
+  const r = JSON.parse(corpo);
+  if (papel === 'executar' || papel === 'planejar') {
+    const campo = papel === 'executar'?'prova':'plano';
+    campos(r,[campo]);
+    exigir(texto(r[campo]),'Relato incompleto.');
+  }
+  return r;
+}
+
+export function falhaDeTeste(r) {
+  // Mantenha o conteúdo dos diagnósticos, inclusive números e falhas sem prefixo.
+  const limpar = t => t.replace(/\r\n/g,'\n').replace(/^\s*(?:#\s*)?duration_ms[: ]+\s*[\d.]+\s*$/gm,'').trim();
+  const chave = hash(JSON.stringify([r.status,limpar(r.stdout),limpar(r.stderr)]));
+  return 'Teste falhou, saída '+r.status+'. Reproduza o comando. Referência '+chave.slice(0,16);
+}
+
 export function corrigir(s, falhas) {
   const chave = hash(JSON.stringify(falhas.map(x => x.toLowerCase().replace(/\s+/g,' ').trim()).sort()));
   const repetiu = s.falhas.includes(chave);

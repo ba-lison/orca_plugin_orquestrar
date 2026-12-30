@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {resolve} from 'node:path';
 import {realpathSync} from 'node:fs';
-import {exigir, hash, texto} from './roteiro.mjs';
+import {exigir, hash, texto, relato} from './roteiro.mjs';
 
 export function orca(acao, args = [], input) {
   const cmd = process.env.ORCA_CLI_COMMAND || 'orca';
@@ -102,5 +102,5 @@ export function resultado(s,h) {
   const r = JSON.parse(t.result);
   exigir(r.provenance === 'worker_report' && r.outcome === 'succeeded' && r.reportedBy === w.terminal &&
     texto(r.body) && !s.historico.some(item => item.autor === w.terminal), 'Relato ausente ou sessão reutilizada.');
-  return {autor:w.terminal,operacao:r.outcome,recibo:hash(t.result),resposta:h.papel === 'executar'?{prova:r.body}:JSON.parse(r.body)};
+  return {autor:w.terminal,operacao:r.outcome,recibo:hash(t.result),resposta:relato(r.body,h.papel)};
 }
