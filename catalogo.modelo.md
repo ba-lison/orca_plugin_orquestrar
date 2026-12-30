@@ -1,25 +1,25 @@
-# Catálogo de modelos
+# Model Catalog
 
-Casca vazia. O orquestrador copia para `catalogo.md` e preenche com os modelos que o Orca mostrar neste computador e com a pesquisa nas fontes oficiais. O `catalogo.md` é pessoal e não vai para o Git.
+Blank template. The orchestrator copies it to `catalogo.md` and fills it in with the models Orca shows on this computer and research from official sources. The `catalogo.md` file is personal and stays out of Git.
 
-Conferido em: (data)
+Last reviewed: (date)
 
-## Em uso
+## In Use
 
-Só provedores ligados no Orca. Provedor sem crase, modelo entre crases. Força: topo, forte, médio, fraco ou único.
+Include only providers enabled in Orca. Write the provider without backticks and the model in backticks. Strength: top, strong, medium, weak, or only.
 
-| Provedor | Força | Modelo | Serve para | Deixar para outro | Esforço | Gasto medido | Fonte |
+| Provider | Strength | Model | Use for | Leave to another model | Effort | Measured usage | Source |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-## Fora da escala
+## Outside the Tiers
 
-Versões antigas, apelidos, perfis especiais e modelos que o usuário não quer usar. Uma linha por provedor, com todos os IDs entre crases na mesma célula.
+Older versions, aliases, special profiles, and models the user does not want to use. Use one row per provider, with all IDs in backticks in the same cell.
 
-| Provedor | Motivo | Modelos |
+| Provider | Reason | Models |
 | --- | --- | --- |
 
-## Restrições do usuário
+## User Restrictions
 
-## Fontes
+## Sources
 
-Página oficial lida em cada classificação, e a data.
+The official page read for each classification and the date.

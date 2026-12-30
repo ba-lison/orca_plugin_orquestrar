@@ -34,7 +34,7 @@ Cuando das el visto bueno, el coordinador propone quién se encarga de cada part
 
 Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el coordinador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
 
-En el [**flujo controlado**](references/fluxo.md), que es opcional, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento. En este modo trabaja un agente a la vez. Requiere Node.js 22 o posterior y una copia local de Git registrada en Orca y sin cambios pendientes.
+En el [**flujo controlado**](references/es/fluxo.md), que es opcional, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento. En este modo trabaja un agente a la vez. Requiere Node.js 22 o posterior y una copia local de Git registrada en Orca y sin cambios pendientes.
 
 ## Demostración y funciones
 
@@ -86,7 +86,7 @@ Para volver atrás, di «deshaz la última entrega». El agente explica qué va 
 1. Abre [Orca](https://orca.dev) y conecta al menos un agente.
 2. Pídele al agente que instale la skill con este mensaje.
 
-   > Instala la skill Orquestrar desde https://github.com/ba-lison/orca_plugin_orquestrar
+   > Instala la skill Orquestrar desde https://github.com/ba-lison/orca_plugin_orquestrar en español. Usa el contenido de SKILL.es.md como SKILL.md.
 
 3. Abre una conversación en la carpeta del proyecto y haz un primer pedido pequeño.
 
@@ -94,13 +94,13 @@ Para volver atrás, di «deshaz la última entrega». El agente explica qué va 
 
 4. Revisa el resumen y la configuración sugerida. Indica qué quieres cambiar o confirma para empezar.
 
-Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), descomprímelo y coloca la carpeta que contiene `SKILL.md` en el directorio de skills de tu agente con el nombre `orquestrar`.
+Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), descomprímelo y coloca la carpeta que contiene `SKILL.md` en el directorio de skills de tu agente con el nombre `orquestrar`. La skill viene en inglés. Para usarla en español, reemplaza `SKILL.md` por una copia de `SKILL.es.md` con ese mismo nombre.
 
 ## Documentación y ayuda
 
-[Instrucciones de la skill](SKILL.md) · [Entrevista y memoria](references/projeto.md) · [Revisión y entrega](references/entrega.md) · [Uso de Orca](references/orca.md) · [Coordinación del sprint](references/coordenacao.md) · [Flujo controlado](references/fluxo.md)
+[Instrucciones de la skill](SKILL.es.md) · [Entrevista y memoria](references/es/projeto.md) · [Revisión y entrega](references/es/entrega.md) · [Uso de Orca](references/es/orca.md) · [Coordinación del sprint](references/es/coordenacao.md) · [Flujo controlado](references/es/fluxo.md)
 
-Estas guías están en portugués. El agente responde en tu idioma.
+Los comandos y mensajes de los scripts están en portugués, y las guías los explican. El agente responde en tu idioma.
 
 ¿Encontraste un error o tienes una sugerencia? [Abre una issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). La compatibilidad con OpenCode y Gemini CLI aún es experimental.
 

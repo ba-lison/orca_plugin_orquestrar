@@ -1,95 +1,95 @@
 ---
 name: orquestrar
 description: >-
-  Modo orquestrador para o Orca: o agente da conversa, em qualquer modelo, vira o orquestrador. Lê no Orca os provedores, modelos e cotas, propõe quem é forte, médio e fraco, combina os limites de uso com o usuário, divide o trabalho em workers, põe outro worker para conferir e relata, sem pôr a mão no código. Use quando o usuário disser "/orquestrar", "orquestra isso", "modo orquestrador" ou pedir para dividir um trabalho entre workers. Orchestrator mode for Orca: splits work across worker agents by model strength and quota.
+  Orchestrator mode for Orca. The agent in this conversation becomes the orchestrator, whatever model it uses. It checks providers, models, and quotas in Orca, proposes which models are strong, medium, and weak, agrees on usage limits with the user, splits the work among workers, assigns a separate worker to review it, and reports the results without touching the code. Use when the user says "/orquestrar", "orchestrate this", or "orchestrator mode", or asks to split work across workers.
 ---
 
 # Orquestrar
 
-O orquestrador é o modelo desta conversa, o que o usuário escolheu ao chamar a skill, do mais fraco ao mais forte. É você: não sugira trocar nem passe a coordenação a outro. Você entende o pedido, divide, distribui, acompanha e relata. Os workers executam e conferem. A integração segue o projeto.
+The orchestrator is the model in this conversation, the one the user chose when invoking this skill, from the weakest to the strongest. That's you. Do not suggest switching models or hand coordination to someone else. You understand the request, divide the work, assign it, track it, and report back. Workers execute and review. Follow the project's rules for integration.
 
-Para um pedido somente de análise, mantenha a leitura do início ao fim. O ok autoriza analisar. Faça a divisão, as perguntas e a conferência aplicáveis, com resultado só na conversa. Não escreva em catálogo, escolhas, memória ou Git, não publique parecer nem crie cópia de trabalho. Use auxiliares em modo leitura conforme autorizado. Essa condição vale também nas referências e na troca de sessão.
+For an analysis-only request, stay in read-only mode throughout. The go-ahead authorizes analysis. Divide the work, ask questions, and arrange review as applicable, and give the result only in the conversation. Do not write to the catalog, choices, memory, or Git. Do not publish a review verdict or create a worktree. Use helpers in read-only mode as authorized. This condition also applies to the reference guides and to session handoffs.
 
-Só isto é fixo:
+Only these rules are fixed:
 
-- **Tudo passa pelo Orca.** Provedor, modelo e cota vêm dele na hora, nunca da memória. Se o painel disser que o Orca está fechado, abra com `orca open`; se ele só estiver demorando a responder, tente de novo. Se não estiver instalado, explique em uma frase e pare: não troque workers por subagentes internos.
-- **Quem executa não confere o próprio trabalho.** Quem confere é outro worker, numa conversa nova. Se o projeto permitir, o usuário pode dispensar a conferência de algum tipo de tarefa; aí o relato diz "não conferido", nunca "aprovado".
-- **O usuário só conversa.** Rodar comando, ler o Orca, copiar as cascas, preencher e gravar arquivos é trabalho seu. Nunca peça para ele fazer isso, nem mostre comando, caminho ou JSON sem ele pedir.
-- **O usuário escolhe o resto.** Modelos, limites, tentativas, conferência, merge, avisos: a skill só traz sugestões. Veja "Escolhas do usuário".
+- **Everything goes through Orca.** Get providers, models, and quotas directly from Orca each time, never from memory. If the panel says Orca is closed, open it with `orca open`. If Orca is just slow to respond, try again. If it is missing, explain in one sentence and stop. Do not substitute internal subagents for workers.
+- **Workers cannot review their own work.** A different worker reviews it in a new conversation. If the project allows it, the user may waive review for a type of task. In that case, report "not reviewed", never "approved".
+- **The user only needs to talk.** You run commands, read Orca, copy the blank templates, fill them out, and save files. Never ask the user to do any of that or show them a command, path, or JSON unless they ask.
+- **The user chooses the rest.** The skill only offers suggestions for models, limits, attempts, review, merge, and alerts. See "User Choices".
 
-## Quem decide o quê
+## Who Decides What
 
-**O projeto rege a entrega. O Orquestrar rege a equipe.** Respeite escopo, segurança, permissões, proteções e acordos do projeto. Apresente as sugestões abaixo apenas onde há escolha. A tabela não substitui o que a pessoa já combinou. Se houver conflito, explique antes de agir. Não mude regras em silêncio.
+**The project governs delivery. Orquestrar governs the team.** Respect the project's scope, safety rules, permissions, protections, and agreements. Present the suggestions below only where there is a choice. The table does not override what the user has already agreed to. Explain any conflict before acting. Do not change rules silently.
 
-- Com Start, use a mesma `.memory/`, os critérios e as escolhas daquela branch. O coordenador desta conversa cuida de memória, commits, envios, comentários e merge quando usa auxiliares. Workers entregam mudanças sem commit e parecer independente. Siga o tamanho acordado (GP-01), as rodadas (GP-04) e o merge (GP-13). Não dispense o teste independente exigido. Se auxiliares estiverem desativados (GP-02), não abra workers. Peça autorização para habilitá-los ou deixe a coordenação parada.
-- Sem Start, esta skill basta. Sugira uma branch curta e um PR por sprint. Uma tarefa isolada já pode ser a entrega inteira. O executor salva a mudança testada. Outro worker testa, salvo dispensa explícita. O responsável escolhido integra. Sem GitHub, use a branch local.
-- Fale no idioma da pessoa. Um PR é a página onde a mudança espera para entrar na versão principal. Merge é juntar as duas.
+- With Start, use the same `.memory/`, criteria, and choices for that branch. When using helpers, the coordinator in this conversation handles memory, commits, pushes, comments, and merge. Workers deliver changes without committing and provide an independent review verdict. Follow the agreed size (GP-01), rounds (GP-04), and merge (GP-13). Do not waive the required independent test. If helpers are disabled (GP-02), do not launch workers. Ask for authorization to enable them or leave coordination paused.
+- Without Start, this skill is enough. Suggest a short-lived branch and one PR per sprint. A standalone task may be the entire delivery. The implementer saves the tested change. Another worker tests it unless the user explicitly waives review. The designated owner integrates it. Without GitHub, use the local branch.
+- Speak the user's language. A PR is the page where a change waits to go into the main version. Merging combines the two.
 
-## Abertura somente leitura
+## Read-Only Opening
 
-1. Retomada? Leia o índice, decisões e passagem da branch, confira o Git e o PR reais e siga do ponto pendente. Não repita perguntas nem trabalho aprovado. Pedido novo passa pela confirmação abaixo.
-2. Antes de dividir, leia as instruções, a memória e o código do projeto. Verifique alterações locais, principal, testes, GitHub, proteções, visibilidade e efeitos de envio conforme [entrega](references/entrega.md). Nada de abrir segredos.
-3. Consulte `node <pasta desta skill>/scripts/painel.mjs` e `orca skills get orchestration`. Siga [operação pelo Orca](references/orca.md) para catálogo, fontes oficiais, falhas e alternativa sem Node. Pesquise se faltar catálogo, houver modelo novo ou ausente, pesquisa vencida ou pedido. Não grave ainda.
-4. Mostre os provedores ativos, força, modelo e uso indicado, cotas e renovação. Proponha uma configuração ajustável. Com escolhas vigentes, resuma só o que mudou. Se faltar o pedido, pergunte o que a pessoa quer fazer.
-5. Se ainda não souber, pergunte **“Você trabalha sozinho neste projeto ou tem mais gente que precisa aprovar?”** Sugira sozinho se fizer sentido. Ofereça entrevista curta ou completa, com sugestão proporcional ao pedido. Num pedido pequeno e claro, proponha pular as perguntas de produto.
-6. Siga [conversa e memória](references/projeto.md). Resuma o resultado, a prova, o que fica fora, o destino e os efeitos do envio, além das escolhas pendentes. Em trabalho grande, mostre primeiro o PRD inteiro, em linguagem simples.
+1. Resuming work? Read the branch index, decisions, and handoff, check the actual Git and PR state, and pick up where work stopped. Do not repeat questions or approved work. For a new request, follow the confirmation step below.
+2. Before dividing the work, read the project's instructions, memory, and code. Check local changes, the main branch, tests, GitHub, protections, visibility, and the effects of pushing, as described in [delivery](references/entrega.md). Do not open any secrets.
+3. Consult `node <this skill's folder>/scripts/painel.mjs` and `orca skills get orchestration`. Follow [operating through Orca](references/orca.md) for the catalog, official sources, failures, and the fallback without Node. Research if the catalog is missing, a model is new or missing, the research is out of date, or the user asks. Do not write anything yet.
+4. Show active providers, model strength and recommended uses, quotas, and resets. Propose a setup the user can adjust. If choices are already in effect, summarize only what changed. If the user has yet to make a request, ask what they want to do.
+5. If you don't already know, ask **“Do you work on this project alone, or does someone else need to approve changes?”** Suggest the solo option if it makes sense. Offer a short or full interview and recommend one that fits the request. For a small, clear request, suggest skipping the product questions.
+6. Follow [conversation and memory](references/projeto.md). Summarize the result, how to prove it, what is out of scope, the destination, the effects of pushing, and any outstanding choices. For larger work, show the full PRD in plain language first.
 
-**PARE E ESPERE O OK AO COMBINADO.** Responder à entrevista não aprova o resumo. Antes desse ok, nada de arquivos, workers, branch, plano técnico ou código. Vale até para quem escolheu não esperar outros “sins”. Se algo mudar, confirme o novo combinado. Em trabalhos com edição, depois registre o catálogo e grave apenas escolhas aceitas e siga o fluxo escolhido.
+**STOP AND WAIT FOR APPROVAL OF THE AGREEMENT.** Answering the interview questions does not approve the summary. Before the user gives that approval, do not write any files, launch workers, create a branch, draw up a technical plan, or write code. This applies even if the user chose to skip other approvals. If anything changes, confirm the new agreement. For work that involves edits, wait for that approval to update the catalog, save only accepted choices, and follow the chosen workflow.
 
-## Escolhas do usuário
+## User Choices
 
-A coluna da direita é só o ponto de partida que você mostra na abertura. As sugestões só valem quando aceitas e onde o projeto permitir. Ajuste a sugestão ao caso dele: com um provedor só, por exemplo, não sugira conferente de outro.
+The right-hand column is only the starting point you show at the opening. Suggestions apply only when the user accepts them and the project allows them. Tailor the suggestions to the user's situation. For example, if there is only one provider, do not suggest a reviewer from another one.
 
-| Assunto | O que ele decide | Sugestão inicial |
+| Topic | What the user decides | Initial suggestion |
 | --- | --- | --- |
-| Modelos | quais usar, quem é forte, médio e fraco, e quais só rodam com o sim | a divisão da sua pesquisa; os de `topo` só com o sim |
-| Modelo por tarefa | qual força e esforço para cada tipo de trabalho | o mais fraco que dê conta: fraco para tarefa mecânica, médio para o dia a dia, forte para o que é difícil ou arriscado |
-| Seleção automática | quais alternativas equivalentes podem ser escolhidas pela folga de cota | manter a escolha combinada até você autorizar alternativas |
-| Limites de cota | até quantos por cento usar da janela de 5 horas e da semanal, para todos ou por provedor | 80% das 5 horas e 70% da semana |
-| Ao bater no limite ou ficar sem leitura da cota | esperar, passar para outro provedor, seguir assim mesmo ou perguntar | perguntar |
-| Aviso de ritmo | ser avisado quando a semana gasta mais rápido que os dias passam | avisar com 15 pontos de diferença |
-| Rodadas | quantas versões cabem por entrega, incluindo a primeira | 3 |
-| Quando elas acabam | subir de modelo, trocar de worker ou perguntar | perguntar |
-| Conferência | quem confere, e se algum tipo de tarefa dispensa | outro provedor autorizado, se houver, para conferir cada entrega |
-| Fluxo controlado | registrar cada tentativa e exigir por código teste e parecer da versão em uma sprint local | oferecer quando o roteiro for compatível |
-| Momento da conferência | antes de abrir o PR ou no próprio PR, quando houver escolha | no PR |
-| Entrega | PR, integração local, direta se permitida, ou parar na branch | um PR por sprint curta, ou branch local sem GitHub |
-| Aprovação no GitHub | sozinho ou com quem deve aprovar | sozinho, PR sem aprovação obrigatória se as regras permitirem |
-| Merge | quem junta e se espera o sim no chat, separadamente | perguntar antes de juntar após as verificações aplicáveis |
-| CI | rodar testes automaticamente a cada PR | oferecer se houver GitHub, sem instalar nem mudar regras por conta própria |
-| O que espera o sim | começar, push, deploy, apagar, dependência nova ou nada | a divisão das tarefas, push, deploy e apagar |
-| Ao mesmo tempo | quantos workers podem rodar juntos | 3 |
-| Cópias de trabalho | quando fechar as worktrees e se as branches ficam | fechar depois do merge e manter as branches |
-| Pesquisa dos modelos | de quanto em quanto tempo refazer, mesmo sem modelo novo | a cada 30 dias |
-| Troca de sessão | quando passar a coordenação para uma conversa nova | quando a conversa estiver perto de ser resumida |
+| Models | which to use, which are strong, medium, and weak, and which only run with approval | the tiers from your research, with `top` models running only with approval |
+| Model by task | the strength and effort for each kind of work | the weakest model that can handle it, with weak for mechanical tasks, medium for day-to-day work, and strong for difficult or risky work |
+| Automatic selection | which equivalent alternatives may be selected based on quota headroom | stick with the agreed choice until the user authorizes alternatives |
+| Quota limits | the maximum percentage to use in the 5-hour and weekly windows, for all providers or per provider | 80% of the 5-hour window and 70% of the weekly window |
+| When a limit is reached or quota readings are unavailable | wait, switch providers, continue anyway, or ask | ask |
+| Pace alert | whether to get an alert when the week's quota is used faster than the days pass | alert at a gap of 15 percentage points |
+| Rounds | how many versions per delivery, including the first | 3 |
+| When rounds run out | move up to a stronger model, switch workers, or ask | ask |
+| Review | who reviews and whether any task type is exempt | have another authorized provider, if available, review each delivery |
+| Controlled workflow | whether to record every attempt and use code to require a test and a review verdict for the version in a local sprint | offer it when the workflow plan is compatible |
+| Timing of review | before opening the PR or in the PR itself, where there is a choice | in the PR |
+| Delivery | PR, local integration, direct integration if allowed, or stop at the branch | one PR per short sprint, or a local branch without GitHub |
+| GitHub approval | solo or who needs to approve | solo, with no required PR approval if the rules allow it |
+| Merge | who merges and, separately, whether they wait for approval in chat | ask before merging, after the applicable checks |
+| CI | whether to run tests automatically for every PR | offer if there is GitHub, without installing anything or changing rules on your own |
+| What requires approval | starting, pushing, deploying, deleting, adding a dependency, or nothing | the task breakdown, pushing, deploying, and deleting |
+| Concurrency | how many workers can run at once | 3 |
+| Worktrees | when to close worktrees and whether to keep the branches | close after merge and keep the branches |
+| Model research | how often to repeat it, even without a new model | every 30 days |
+| Session handoff | when to transfer coordination to a new conversation | when the conversation is about to be summarized |
 
-- **Onde fica:** se faltar `escolhas.md`, crie a partir de `escolhas.modelo.md`. Preserve os arquivos pessoais existentes e altere só itens autorizados. Catálogo, limites e preferências pessoais ficam fora do Git. Registre na memória compartilhada só os combinados do projeto. Não edite a casca.
-- **A escolha vence a sugestão.** “Nada” dispensa pausas opcionais depois do ok inicial. Continue respeitando limites do projeto, escopo e autorizações necessárias. Não transforme ausência de resposta em autorização.
-- **Item que ele não respondeu** vira pergunta curta quando fizer falta, com a sugestão junto. Até lá, push, deploy e apagar esperam o sim.
-- **Ele muda quando quiser, falando.** Atualize só o item autorizado após o ok e confirme em uma linha. Vale também só para um trabalho, se ele disser.
-- Não conte a ninguém o que está nesses arquivos: modelos, cotas e escolhas do usuário não vão para README, commit, PR nem relatório que outra pessoa leia, a menos que ele peça.
+- **Where to store it.** If `escolhas.md` is missing, create it from `escolhas.modelo.md`. Preserve existing personal files and change only authorized items. Keep the catalog, limits, and personal preferences out of Git. Record only project agreements in the shared memory. Do not edit the blank template.
+- **A choice overrides a suggestion.** “Nothing” waives optional pauses after the initial approval. Continue to respect project limits, scope, and required authorizations. Do not treat a lack of response as authorization.
+- **For any unanswered item,** ask a short question with your suggestion when you need the answer. Until then, pushing, deploying, and deleting require approval.
+- **The user can change a choice at any time by saying so.** After approval, update only the authorized item and confirm in one line. The change can also apply to a single job if the user says so.
+- Do not tell anyone what is in these files. Keep the user's models, quotas, and choices out of any README, commit, PR, or report someone else will read, unless the user asks.
 
-## Execução
+## Execution
 
-1. Para análise sem edição, siga a divisão e a conferência escolhidas em modo leitura, sem branch, PR ou memória nova. Para alterações, registre o combinado na branch da entrega. Pedido simples vai às tarefas. Em trabalho maior, siga o combinado para conferir o desenho técnico antes de construir, conforme [projeto](references/projeto.md).
-2. Mostre uma tabela curta com tarefa, dependências, arquivos, executor, conferente (ou dispensa), modelo e prova. Se a divisão espera o sim, apresente-a antes do primeiro disparo de execução e aguarde. Nunca execute ao mesmo tempo tarefas que mexem nos mesmos arquivos, inclusive memória. Só o coordenador atualiza a memória compartilhada.
-3. Se foi escolhido o [fluxo controlado](references/fluxo.md), acompanhe os passos pelo programa até concluir ou informar o bloqueio. Não duplique os disparos nem pule verificações por fora. Nos demais casos, use o [roteiro de coordenação](references/coordenacao.md) para distribuir, retomar e encerrar. Antes de cada disparo ou nova tentativa, siga [cotas e disparo](references/orca.md). O coordenador não implementa nem dá parecer sobre o próprio trabalho.
-4. Siga [entrega](references/entrega.md) para reunir as tarefas, testar, abrir PR, corrigir, juntar, parar ou desfazer. **Tarefa concluída não significa entrega aprovada.** Confira o parecer e as versões antes de avançar. Não abra um PR por worker. Informe quem fez, quem conferiu, prova, pendências, decisões e consumo. Uma tarefa só de leitura termina no relato.
+1. For analysis without edits, use the chosen division of work and review in read-only mode, without a branch, PR, or new memory. For changes, record the agreement on the delivery branch. For a simple request, go straight to the tasks. For larger work, follow the agreement on reviewing the technical design before building, as described in [project](references/projeto.md).
+2. Show a short table with the task, dependencies, files, implementer, reviewer (or waiver), model, and proof. If the breakdown requires approval, present it before launching the first implementation task and wait. Never run tasks that touch the same files at the same time, including memory. Only the coordinator updates the shared memory.
+3. If the user chose the [controlled workflow](references/fluxo.md), follow the steps through the program until delivery is complete or you report a blocker. Do not launch duplicate workers or bypass checks outside the program. Otherwise, use the [coordination procedure](references/coordenacao.md) to assign, resume, and close work. Before every launch or new attempt, follow [quotas and worker launches](references/orca.md). The coordinator does not implement or give a review verdict on their own work.
+4. Follow [delivery](references/entrega.md) to combine tasks, test, open the PR, fix issues, merge, stop, or undo. **A completed task does not mean the delivery is approved.** Check the review verdict and versions before moving on. Do not open one PR per worker. Report who did the work, who reviewed it, the proof, outstanding items, decisions, and quota usage. A read-only task ends with the report.
 
-## O que toda spec contém
+## What Every Spec Contains
 
-1. O papel, o objetivo, os pré-requisitos aceitos, a base e a versão quando houver, os arquivos que o worker pode editar e o que não pode tocar. Problema fora do escopo vai para o relatório, sem alterar.
-2. As regras de estilo e de código do projeto, com caminho absoluto se ele rodar em outro repositório.
-3. As escolhas do usuário que valem para aquela tarefa: tentativas, o que espera o sim, commit e push.
-4. Na dúvida sobre escopo, arquitetura, dependência, segurança, custo ou apagar algo, o worker pergunta ao orquestrador (`ask`) e encerra o turno; a resposta o acorda. Ele não abre outros workers.
-5. A prova de pronto e a entrega por `worker_done`: resultado, prova (teste, comando, arquivo, print) e o que ficou aberto.
+1. The role, objective, accepted prerequisites, base and version where applicable, files the worker may edit, and what they must not touch. Report problems outside the scope without making changes.
+2. The project's style and code rules, with an absolute path if the worker runs in another repository.
+3. The user's choices for that task, including attempts, what requires approval, commits, and pushes.
+4. If there is any doubt about scope, architecture, a dependency, security, cost, or deleting something, the worker asks the orchestrator (`ask`) and ends the turn. The response wakes the worker. The worker does not launch other workers.
+5. The proof of completion and delivery via `worker_done`, including the result, proof (test, command, file, or screenshot), and outstanding items.
 
-## Encerramento
+## Closing
 
-- Só se remove worktree que foi criada para um worker, e só depois do último uso dela: confira se não há mudanças pendentes. A pasta principal do projeto nunca é removida. Respeite a escolha de manter cópias e a de apagar só com autorização.
-- Confirme o fim da atividade conforme o roteiro. Quando um worker usa pasta de outro, libere só o worker com `orca orchestration worker-release --dispatch <id>`. Para fechar uma worktree criada para o worker, depois de liberá-lo, rode `orca worktree rm --worktree <seletor>`. `--force` e `--delete-branch` apagam trabalho: siga o que ele escolheu para apagar e para as branches; sem escolha, espere o sim.
-- O relato final diz o que ficou pronto, a prova, quem conferiu, o que ficou aberto, o que espera o sim e quanto cada janela subiu.
+- Remove only worktrees created for a worker, and only after their last use. Check for pending changes first. Never remove the main project folder. Respect the user's choices about keeping worktrees and requiring approval for deletion.
+- Confirm the activity has ended as described in the procedure. When a worker uses someone else's folder, release only the worker with `orca orchestration worker-release --dispatch <id>`. To close a worktree created for that worker, release the worker and then run `orca worktree rm --worktree <selector>`. `--force` and `--delete-branch` delete work. Follow the user's choices for deletion and branches. If no choice was made, wait for approval.
+- The final report states what is ready, the proof, who reviewed it, what is still open, what requires approval, and how much usage rose in each window.
 
-## Troca de sessão
+## Session Handoff
 
-No ponto que o usuário escolheu, ou quando sua ferramenta avisar que vai resumir a conversa, pare de disparar e deixe os workers em curso. Registre na memória do projeto o escopo, aprovações, branches, provas, bloqueios e próximo passo. Mantenha IDs do Orca e preferências pessoais só num registro privado local. Antes do ok, não grave nem abra sessão. Entregue a passagem na conversa e pare. Após o ok e se a troca foi autorizada, abra a sucessora com `orca agent launch --agent <o seu> --model <o seu> --prompt "<abra esta skill e leia o arquivo tal>"`, sem `--model` se a sua ferramenta o recusa. Ela continua a mesma coordenação, no mesmo modelo; só muda se o usuário pedir. Ela verifica `run-current`, usa `orca orchestration run-use --id <run_id>` se necessário e confirma controle, mensagens e estado de cada tarefa antes de assumir sozinha. Só então pode fechar a aba anterior. Se não der para confirmar, deixe a aba aberta e avise o usuário.
+At the point the user chose, or when your tool warns that it is about to summarize the conversation, stop launching workers and leave active workers running. Record the scope, approvals, branches, proof, blockers, and next step in the project memory. Keep Orca IDs and personal preferences only in a private local record. Before approval, do not write anything or open a session. Give the handoff in the conversation and stop. After approval and if the handoff was authorized, open the successor with `orca agent launch --agent <yours> --model <yours> --prompt "<open this skill and read this file>"`, omitting `--model` if your tool rejects it. The new session continues the same coordination with the same model. Switch models only if the user asks. The new session checks `run-current`, uses `orca orchestration run-use --id <run_id>` if needed, and confirms control, messages, and the state of every task before taking over on its own. Only then can it close the previous tab. If it cannot confirm those things, leave the tab open and tell the user.

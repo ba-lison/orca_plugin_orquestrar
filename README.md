@@ -100,7 +100,7 @@ To install manually, [download the ZIP](https://github.com/ba-lison/orca_plugin_
 
 [Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md) · [Sprint coordination](references/coordenacao.md) · [Controlled workflow](references/fluxo.md)
 
-These guides are written in Portuguese. The agent replies in your language.
+The skill is in English by default, with [Spanish](SKILL.es.md) and [Portuguese](SKILL.pt-BR.md) versions. Script commands and messages are in Portuguese, and the guides explain them. The agent replies in your language.
 
 Found a bug or have a suggestion? [Open an issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). Support for OpenCode and Gemini CLI is still experimental.
 
