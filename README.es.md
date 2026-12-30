@@ -30,7 +30,11 @@ Orquestrar es una skill para quienes usan [Orca](https://orca.dev) y quieren rep
 
 Primero, el agente lee el proyecto y pregunta solo lo que queda por decidir. Cada pregunta incluye una sugerencia. Para un cambio pequeño, basta con confirmar un resumen. Si el proyecto es más grande, apruebas una descripción en lenguaje sencillo de lo que podrás hacer (PRD). Otro agente revisa el plan técnico (SDD).
 
-Cuando das el visto bueno, el coordinador reparte las tareas. Consulta los modelos y los límites de uso en Orca para proponer quién se encarga de cada parte. Los agentes pueden trabajar en paralelo en archivos distintos. Si dos necesitan editar el mismo archivo, se turnan.
+Cuando das el visto bueno, el coordinador propone quién se encarga de cada parte. Si autorizas la selección automática, compara los modelos que aceptaste para esa tarea y explica su elección. Puedes dar prioridad al mayor margen de uso o a la cuota que se renueva primero.
+
+Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el coordinador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
+
+En el **flujo controlado**, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento.
 
 ## Demostración y funciones
 
@@ -94,7 +98,7 @@ Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lis
 
 ## Documentación y ayuda
 
-[Instrucciones de la skill](SKILL.md) · [Entrevista y memoria](references/projeto.md) · [Revisión y entrega](references/entrega.md) · [Uso de Orca](references/orca.md)
+[Instrucciones de la skill](SKILL.md) · [Entrevista y memoria](references/projeto.md) · [Revisión y entrega](references/entrega.md) · [Uso de Orca](references/orca.md) · [Coordinación de la sprint](references/coordenacao.md)
 
 ¿Encontraste un error o tienes una sugerencia? [Abre una issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). La compatibilidad con OpenCode y Gemini CLI aún es experimental.
 

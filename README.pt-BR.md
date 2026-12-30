@@ -30,7 +30,11 @@ O Orquestrar é uma skill para quem usa o [Orca](https://orca.dev) e quer dividi
 
 Primeiro, ele lê o projeto e pergunta só o que falta decidir. Cada pergunta vem com uma sugestão. Se o pedido for pequeno, basta confirmar um resumo. Se for maior, você aprova uma descrição do que vai conseguir fazer (PRD). Outro agente confere o plano técnico (SDD).
 
-Depois do seu ok, o orquestrador distribui as tarefas. Ele consulta os modelos e os limites de uso no Orca para sugerir quem faz cada parte. Agentes podem trabalhar ao mesmo tempo em arquivos diferentes. Se dois precisarem editar o mesmo arquivo, um espera o outro.
+Depois do seu ok, o orquestrador sugere quem faz cada parte. Se você autorizar a escolha automática, ele compara os modelos que você aceitou para aquela tarefa e explica a escolha. Você pode priorizar a maior folga de uso ou a cota que renova primeiro.
+
+Agentes podem trabalhar ao mesmo tempo em arquivos diferentes. Se uma tarefa depende de outra, o orquestrador confere o resultado antes de liberar a próxima. Se a conversa cair, ele verifica o que já aconteceu antes de repetir uma ação.
+
+No **fluxo controlado**, a tarefa principal fica aberta durante as correções. O programa roda os testes e só libera a entrega com o parecer de outro agente sobre a versão testada. Você pode pedir o histórico de cada tentativa.
 
 ## Demonstração e recursos
 
@@ -94,7 +98,7 @@ Se preferir instalar manualmente, [baixe o ZIP](https://github.com/ba-lison/orca
 
 ## Documentação e ajuda
 
-[Instruções da skill](SKILL.md) · [Entrevista e memória](references/projeto.md) · [Revisão e entrega](references/entrega.md) · [Operação no Orca](references/orca.md)
+[Instruções da skill](SKILL.md) · [Entrevista e memória](references/projeto.md) · [Revisão e entrega](references/entrega.md) · [Operação no Orca](references/orca.md) · [Coordenação da sprint](references/coordenacao.md)
 
 Encontrou um erro ou tem uma sugestão? [Abra uma issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). O suporte ao OpenCode e ao Gemini CLI ainda é experimental.
 

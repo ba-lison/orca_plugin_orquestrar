@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Lê do Orca os provedores, modelos e cotas. Só leitura; não abre worker nem mostra e-mail de conta.
+//   node painel.mjs --escolher            opções autorizadas em JSON pela entrada padrão
 //   node painel.mjs                       provedores, cotas e modelos (compara com ../catalogo.md)
 //   node painel.mjs --cotas               só as cotas
 //   node painel.mjs --vigiar 10 --por 110 relê a cada 10 min, por até 110; sai assim que algo bater no limite
 //   --so claude,codex                     restringe aos provedores citados
 // Saída da vigia: 0 = tempo acabou sem novidade, 3 = limite atingido, 4 = perdeu a leitura de uma cota, 1 = erro.
+import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -43,7 +45,7 @@ function limites(ligados) {
   if (!obj(l) || !Object.keys(l).length) erro('use {"padrao": {"5h": <n>, "semana": <n>}}');
   for (const [quem, v] of Object.entries(l)) {
     if (quem === 'ritmo') { if (typeof v !== 'number' || v <= 0 || v > 100) erro('"ritmo" precisa ser um número acima de 0 e até 100'); continue; }
-    if (quem !== 'padrao' && !ligados.includes(quem)) console.log(`AVISO: limites.json cita "${quem}", que não está ligado no Orca. Esse limite não vale para ninguém; confira se o nome é o mesmo do --agent.`);
+    if (quem !== 'padrao' && !ligados.includes(quem)) (tem('escolher') ? console.error : console.log)(`AVISO: limites.json cita "${quem}", que não está ligado no Orca. Esse limite não vale para ninguém; confira se o nome é o mesmo do --agent.`);
     if (!obj(v) || !Object.keys(v).length) erro(`"${quem}" precisa de janelas, como {"5h": <n>, "semana": <n>}`);
     for (const [j, p] of Object.entries(v))
       if (!['5h', 'semana', 'mes'].includes(j) || typeof p !== 'number' || p < 0 || p > 100) erro(`"${quem}.${j}" inválido (use 5h, semana ou mes, de 0 a 100)`);
@@ -118,14 +120,74 @@ async function modelos(agentes) {
   for (const a of Object.keys(doCat)) if (quer(a) && !agentes.includes(a)) console.log(`\n${a}\n  SUMIU · está no catálogo, mas não está ligado no Orca`);
 }
 
+// Sugestão local. O coordenador só fornece alternativas equivalentes já autorizadas.
+async function escolher(agentes, lim) {
+  if (!args.every(a => ['--escolher','--renovacao'].includes(a)) || process.stdin.isTTY)
+    throw new Error('use --escolher [--renovacao] com a lista pela entrada padrão');
+  let opcoes;
+  try { opcoes = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '')); } catch {}
+  if (!Array.isArray(opcoes) || !opcoes.length || opcoes.some(o => !o || typeof o.agente !== 'string' ||
+      typeof o.modelo !== 'string' || Object.keys(o).some(k => !['agente','modelo','esforco','grupo','janelas','reserva','conta'].includes(k))))
+    throw new Error('informe opções com agente, modelo e apenas os campos documentados');
+  const catalogos = new Map();
+  for (const {agente} of opcoes) {
+    if (!agentes.includes(agente) || !/^[a-z0-9_-]+$/i.test(agente) || catalogos.has(agente)) continue;
+    try { catalogos.set(agente, (await orca('agent', 'models', '--agent', agente)).models); }
+    catch { catalogos.set(agente, null); }
+  }
+  const contas = await orca('account','list'), rate = contas.rateLimits ?? {}, agora = Date.now();
+  const avaliadas = opcoes.map(({agente, modelo, esforco, grupo = '', janelas, reserva = 0, conta}, i) => {
+    const opcao = i + 1, fora = motivo => ({opcao, motivo});
+    const m = catalogos.get(agente)?.find(x => x.id === modelo);
+    if (!modelo || !m || (esforco !== undefined && !m.efforts?.some(e => e.value === esforco)))
+      return fora('agente, modelo ou esforço indisponível');
+    const perfil = contas[agente];
+    const atual = perfil && (perfil.activeAccountIdsByRuntime?.host ?? perfil.activeAccountId ?? 'system');
+    const vinculo = atual ? createHash('sha256').update(agente + ':' + atual).digest('hex') : null;
+    if (conta !== undefined && (!vinculo || conta !== vinculo)) return fora('conta ativa diferente ou não identificada');
+    if (!Number.isFinite(reserva) || reserva < 0 || reserva > 100) return fora('reserva inválida');
+    const r = rate[COTA[agente] ?? agente];
+    const js = grupos(r).find(([nome]) => nome === grupo)?.[1];
+    if (!js?.length || !Number.isFinite(r.updatedAt) || r.updatedAt > agora || agora - r.updatedAt > 900000)
+      return fora('grupo ausente ou leitura desatualizada');
+    let folga = Infinity, janela, renova;
+    const tetos = {...lim?.padrao, ...lim?.[agente]};
+    // Uma lista explícita descreve o plano confirmado, nunca filtra o consumo observado.
+    const previstas = janelas ?? Object.keys(tetos);
+    if (!Array.isArray(previstas) || !previstas.length || previstas.some(j => !js.some(([k]) => k === j)) ||
+        (janelas && js.some(([k]) => !janelas.includes(k)))) return fora('janelas divergentes ou ausentes');
+    for (const [j, w] of js) {
+      if (!Number.isFinite(w.usedPercent) || w.usedPercent < 0 || w.usedPercent > 100 ||
+          !Number.isFinite(w.resetsAt) || w.resetsAt <= agora) return fora('leitura incompleta ou vencida');
+      if (!Number.isFinite(tetos[j])) return fora('janela sem limite');
+      const margem = tetos[j] - w.usedPercent - reserva;
+      if (margem <= 0) return fora('limite atingido');
+      if (margem < folga) { folga = margem; janela = j; renova = w.resetsAt; }
+    }
+    return {opcao, folga, janela, renova, reserva, vinculo};
+  });
+  const melhor = avaliadas.filter(x => x.folga > 0).sort((a, b) =>
+    (tem('renovacao') && a.renova - b.renova) || b.folga - a.folga)[0];
+  console.log(JSON.stringify({escolha: melhor?.opcao ?? null, avaliadas}));
+  if (!melhor) process.exitCode = 2;
+}
+
 const cotas = async () => (await orca('account', 'list')).rateLimits ?? {};
 
 try {
+  if (tem('escolher') && (process.env.ORCA_PAIRING_CODE || (process.env.ORCA_ENVIRONMENT && process.env.ORCA_ENVIRONMENT !== 'local')))
+    throw new Error('a seleção automática exige o ambiente local sem redirecionamento');
   const st = await orca('status');
   if (st.runtime?.state !== 'ready') throw new Error(st.app?.running === false ? 'o Orca está fechado; rode `orca open`' : `o Orca está aberto, mas ainda não respondeu (${st.runtime?.state}); tente de novo em alguns segundos`);
   const agentes = (await orca('agent', 'installed')).agents.map(a => a.id);
-  const rate = await cotas();
   const lim = limites(agentes);
+  if (tem('escolher')) {
+    await escolher(agentes, lim);
+  } else await painel(st, agentes, lim);
+} catch (e) { console.error('ERRO: ' + semEmail(e.message)); process.exitCode = 1; }
+
+async function painel(st, agentes, lim) {
+  const rate = await cotas();
   const l0 = ler(rate, agentes, lim);
   if (tem('vigiar')) {
     if (!lim) throw new Error('não há limites.json; combine os limites antes de vigiar');
@@ -160,4 +222,4 @@ try {
     if (falta.length) console.log('  SEM LIMITE COMBINADO: ' + falta.join('; '));
     if (!tem('cotas')) await modelos(agentes);
   }
-} catch (e) { console.error('ERRO: ' + semEmail(e.message)); process.exitCode = 1; }
+}

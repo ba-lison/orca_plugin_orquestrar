@@ -30,7 +30,11 @@ Orquestrar is a skill for people who use [Orca](https://orca.dev) to share work 
 
 First, the agent reads the project and asks only about decisions that are still open. Each question comes with a suggested answer. For a small change, you confirm a short summary. For larger projects, you approve a plain-language description of what you’ll be able to do (PRD). Another agent reviews the technical plan (SDD).
 
-Once you confirm, the coordinator assigns tasks. It checks the models and usage limits available in Orca before suggesting who should do what. Agents can work on different files in parallel. If two need to edit the same file, they take turns.
+Once you confirm, the coordinator suggests who should do what. If you enable automatic selection, it compares the models you’ve approved for that task, then explains its choice. You can prioritize the most remaining capacity or the quota that resets first.
+
+Agents can work on different files in parallel. If one task depends on another, the coordinator checks the first result before starting the next task. After an interruption, it checks what already happened before repeating an action.
+
+In the **controlled workflow**, the main task stays open during fixes. The tool runs the tests and requires another agent to approve the tested version before the work can move forward. You can ask for the history of each attempt.
 
 ## Demo and features
 
@@ -94,7 +98,7 @@ To install manually, [download the ZIP](https://github.com/ba-lison/orca_plugin_
 
 ## Documentation and help
 
-[Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md)
+[Skill instructions](SKILL.md) · [Interview and memory](references/projeto.md) · [Review and delivery](references/entrega.md) · [Using Orca](references/orca.md) · [Sprint coordination](references/coordenacao.md)
 
 Found a bug or have a suggestion? [Open an issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). Support for OpenCode and Gemini CLI is still experimental.
 
