@@ -26,15 +26,15 @@
 
 ## Sobre el proyecto
 
-Orquestrar es una skill para quienes usan [Orca](https://orca.dev) y quieren repartir el trabajo entre varios agentes de IA. El agente con el que ya estás hablando coordina al equipo. Le cuentas qué necesitas y ves el resultado en la misma conversación.
+Orquestrar es una skill para quienes usan [Orca](https://orca.dev) y quieren repartir el trabajo entre varios agentes de IA. El agente con el que ya estás hablando coordina al equipo. Le cuentas qué necesitas y compruebas el resultado en la misma conversación.
 
-Primero, el agente lee el proyecto y pregunta solo lo que queda por decidir. Cada pregunta incluye una sugerencia. Para un cambio pequeño, basta con confirmar un resumen. Si el proyecto es más grande, apruebas una descripción en lenguaje sencillo de lo que podrás hacer (PRD). Otro agente revisa el plan técnico (SDD).
+Primero, el agente lee el proyecto y pregunta solo lo que queda por decidir. Cada pregunta incluye una sugerencia. Para un pedido pequeño, basta con confirmar un resumen. Si el pedido es más grande, apruebas una descripción de lo que podrás hacer (PRD). Otro agente revisa el plan técnico (SDD).
 
-Cuando das el visto bueno, el coordinador propone quién se encarga de cada parte. Si autorizas la selección automática, compara los modelos que aceptaste para esa tarea y explica su elección. Puedes dar prioridad al mayor margen de uso o a la cuota que se renueva primero.
+Cuando das el visto bueno, el orquestador propone quién se encarga de cada parte. Si autorizas la selección automática, compara los modelos que aceptaste para esa tarea y explica su elección. Puedes dar prioridad al mayor margen de cuota o a la cuota que se renueva primero.
 
-Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el coordinador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
+Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el orquestador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
 
-En el [**flujo controlado**](references/es/fluxo.md), que es opcional, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento. En este modo trabaja un agente a la vez. Requiere Node.js 22 o posterior y una copia local de Git registrada en Orca y sin cambios pendientes.
+En el [**flujo controlado**](references/es/flujo.md), que es opcional, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y solo da paso a la entrega cuando otro agente aprueba la versión probada. Puedes pedir el historial de cada intento. En este modo trabaja un agente a la vez. Requiere Node.js 22 o posterior y una copia local de Git registrada en Orca y sin cambios pendientes.
 
 ## Demostración y funciones
 
@@ -46,7 +46,7 @@ Imagina que pides lo siguiente.
 
 Un agente se encarga de enviar el enlace por correo. Otro crea el formulario para cambiar la contraseña. Son dos **tareas**. Juntas forman un **sprint**, una etapa corta que termina con algo que ya puedes usar.
 
-El equipo trabaja en una copia separada, la *rama*. Cuando las pruebas pasan, la propuesta es abrir **una solicitud de integración (PR) por sprint**. El PR es la página de GitHub donde se reúnen los cambios y el informe de revisión.
+El equipo trabaja en una copia separada, la *rama*. Cuando pasan las pruebas, la propuesta es abrir **una solicitud de integración (PR) por sprint**. El PR es la página de GitHub que reúne los cambios y el dictamen de quien los probó.
 
 <p align="center">
   <picture>
@@ -57,27 +57,27 @@ El equipo trabaja en una copia separada, la *rama*. Cuando las pruebas pasan, la
   </picture>
 </p>
 
-### Otro agente revisa el trabajo
+### Quien hace el trabajo no revisa su propio resultado
 
-Un agente que no participó en el desarrollo intenta recuperar la contraseña de principio a fin. Comprueba si el cambio cumple lo pedido y si las pruebas detectarían un error. Este es un ejemplo ilustrativo de su informe.
+Un agente que no participó en el desarrollo intenta recuperar la contraseña de principio a fin. Comprueba si el cambio cumple lo pedido y si las pruebas detectarían un error. Este es un ejemplo ilustrativo de dictamen.
 
 > **Rechazado.** Recibí el correo y cambié la contraseña, pero pude usar el mismo enlace por segunda vez. Las pruebas solo cubrían el primer uso.
 
-La corrección y la prueba nueva se añaden al mismo PR. Otro agente revisa la nueva versión. Recibes el resultado, lo que queda pendiente y las decisiones que aún te corresponden.
+La corrección y la prueba nueva se añaden al mismo PR. Otro agente vuelve a revisar el resultado. Recibes el resultado, lo que queda pendiente y las decisiones que aún te corresponden.
 
 ### Quién decide cuándo se incorpora el cambio
 
 La integración, o *merge*, incorpora el cambio a la versión principal.
 
-- **Si trabajas por tu cuenta**, se sugiere un PR sin aprobación obligatoria cuando el repositorio lo permita. La cuenta que abrió el PR no puede aprobarlo. Otro agente deja el informe en un comentario y no tienes que hacer clic en GitHub.
+- **Si trabajas por tu cuenta**, se sugiere un PR sin aprobación obligatoria cuando el repositorio lo permita. La cuenta que abrió el PR no puede aprobarlo. Otro agente deja el dictamen en un comentario y no tienes que hacer clic en GitHub.
 - **Si trabajas en equipo**, la integración también espera la aprobación de la persona elegida.
-- **Si no usas GitHub**, una rama local sustituye al PR. El informe se guarda en tu equipo.
+- **Si no usas GitHub**, una rama local sustituye al PR. El dictamen se guarda de forma local, en tu propio dispositivo.
 
-Decides por separado si quieres confirmar cada integración en el chat o si prefieres que se haga automáticamente al pasar las verificaciones. Las reglas del proyecto siguen vigentes. Si decides omitir una revisión y el proyecto lo permite, el informe indica «sin revisar».
+Decides por separado si quieres confirmar cada integración en el chat o si prefieres que se haga automáticamente al pasar las verificaciones. Las reglas del proyecto siguen vigentes. Si decides omitir una revisión y el proyecto lo permite, el informe indica «sin revisión».
 
 ### Cómo continuar o deshacer un cambio
 
-La carpeta `.memory/` guarda las decisiones, las tareas y el punto en el que te quedaste. Si el proyecto ya usa [Start](https://github.com/ba-lison/Start), Orquestrar aprovecha esa memoria y respeta las reglas de entrega del proyecto. También funciona por sí solo.
+La carpeta `.memory/` guarda el acuerdo, las tareas y el punto en el que te quedaste. Si el proyecto ya usa [Start](https://github.com/ba-lison/Start), Orquestrar aprovecha esa memoria y respeta las reglas de entrega del proyecto. También funciona por sí solo.
 
 Para volver atrás, di «deshaz la última entrega». El agente explica qué va a cambiar y qué no se puede deshacer, como el envío de un correo. En GitHub, un nuevo PR revierte el cambio sin borrar el historial.
 
@@ -94,19 +94,17 @@ Para volver atrás, di «deshaz la última entrega». El agente explica qué va 
 
 4. Revisa el resumen y la configuración sugerida. Indica qué quieres cambiar o confirma para empezar.
 
-Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), descomprímelo y coloca la carpeta que contiene `SKILL.md` en el directorio de skills de tu agente con el nombre `orquestrar`. La skill viene en inglés. Para usarla en español, reemplaza `SKILL.md` por una copia de `SKILL.es.md` con ese mismo nombre.
+Si prefieres instalarla manualmente, [descarga el ZIP](https://github.com/ba-lison/orca_plugin_orquestrar/archive/refs/heads/main.zip), descomprímelo y coloca la carpeta que contiene `SKILL.md` en el directorio de skills de tu agente con el nombre `orquestrar`. La skill, los comandos y los mensajes están en inglés de forma predeterminada y también están disponibles en español y portugués. Para usar Orquestrar en español, reemplaza `SKILL.md` por una copia de `SKILL.es.md` con ese mismo nombre.
 
 ## Documentación y ayuda
 
-[Instrucciones de la skill](SKILL.es.md) · [Entrevista y memoria](references/es/projeto.md) · [Revisión y entrega](references/es/entrega.md) · [Uso de Orca](references/es/orca.md) · [Coordinación del sprint](references/es/coordenacao.md) · [Flujo controlado](references/es/fluxo.md)
-
-Los comandos y mensajes de los scripts están en portugués, y las guías los explican. El agente responde en tu idioma.
+[Instrucciones de la skill](SKILL.es.md) · [Entrevista y memoria](references/es/proyecto.md) · [Revisión y entrega](references/es/entrega.md) · [Uso de Orca](references/es/orca.md) · [Coordinación del sprint](references/es/coordinacion.md) · [Flujo controlado](references/es/flujo.md)
 
 ¿Encontraste un error o tienes una sugerencia? [Abre una issue](https://github.com/ba-lison/orca_plugin_orquestrar/issues). La compatibilidad con OpenCode y Gemini CLI aún es experimental.
 
 ### Créditos y materiales de terceros
 
-Orca es un proyecto de código abierto aparte ([stablyai/orca](https://github.com/stablyai/orca)). Orquestrar es independiente y no tiene vínculo ni respaldo de Orca.
+Orca es un proyecto de código abierto aparte ([stablyai/orca](https://github.com/stablyai/orca)). Orquestrar es independiente y no tiene vínculo con Orca ni cuenta con su respaldo.
 
 Entrevista inspirada en [Grilling](https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling), de Matt Pocock. Flujo de proyecto basado en [Start](https://github.com/ba-lison/Start).
 

@@ -1,6 +1,6 @@
 # Preferencias del usuario
 
-Plantilla vacía. El orquestador la copia a `escolhas.md` y la completa con lo que el usuario decida en la conversación. El archivo `escolhas.md` es personal y queda fuera de Git. Si algo queda en blanco, todavía no se ha decidido. Pregunta cuando haga falta.
+Plantilla vacía. El orquestador crea `preferencias.md` a partir de ella y lo completa con lo que el usuario decida en la conversación. El archivo `preferencias.md` es personal y queda fuera de Git. Un campo en blanco indica una decisión pendiente. Pregunta cuando haga falta.
 
 Los valores de los límites de cuota y del aviso de ritmo se guardan en `limites.json`. La lista de modelos se guarda en `catalogo.md`.
 
@@ -8,13 +8,13 @@ Los valores de los límites de cuota y del aviso de ritmo se guardan en `limites
 | --- | --- |
 | Modelos que solo se ejecutan con el visto bueno | |
 | Modelo por tarea | |
-| Prioridad entre margen y renovación, margen que se debe reservar y cuenta autorizada | |
+| Prioridad entre margen y renovación, margen que quieres reservar y cuenta autorizada | |
 | Flujo controlado por sprint cuando sea compatible | |
 | Selección automática y alternativas permitidas por rol | |
-| Al llegar al límite o perder la lectura de cuota | |
+| Al llegar al límite o quedarse sin lectura de la cuota | |
 | Rondas por entrega | |
 | Cuando se agotan los intentos | |
-| Revisión y momento de la revisión | |
+| Quién revisa y cuándo | |
 | Entrevista (corta o completa) | |
 | Entrega y tamaño del PR | |
 | Aprobación del equipo | |
@@ -22,7 +22,7 @@ Los valores de los límites de cuota y del aviso de ritmo se guardan en `limites
 | CI opcional | |
 | Qué requiere visto bueno | |
 | Workers en paralelo | |
-| Copias de trabajo y branches | |
+| Copias de trabajo y ramas | |
 | Investigación sobre los modelos | |
 | Cambio de sesión | |
 

@@ -1,6 +1,7 @@
 // O publicador só aceita branches já enviadas e conferidas. Nunca faz push ou merge.
 import {execFileSync} from 'node:child_process';
-import {exigir,campos,texto,hash} from './roteiro.mjs';
+import {exigir,texto,hash} from './roteiro.mjs';
+import {normalizar,t} from './idioma.mjs';
 
 function api(s,rota,corpo) {
   const github = s.plano.entrega === 'github';
@@ -17,7 +18,7 @@ function conferirRamos(s) {
     const id = encodeURIComponent(nome);
     return s.plano.entrega === 'github'?api(s,'branches/'+id).commit.sha:api(s,'repository/branches/'+id).commit.id;
   };
-  exigir(ref(s.plano.base) === s.base && ref(s.branch) === s.topo,'Branch remota ou base diferente da testada.');
+  exigir(ref(s.plano.base) === s.base && ref(s.branch) === s.topo,t('branchRemota'));
 }
 
 function buscar(s) {
@@ -25,24 +26,24 @@ function buscar(s) {
   const gh = s.plano.entrega === 'github';
   const r = gh?api(s,'pulls?state=open&base='+base+'&head='+encodeURIComponent(s.plano.destino.split('/')[0])+':'+b):
     api(s,'merge_requests?state=opened&source_branch='+b+'&target_branch='+base);
-  exigir(Array.isArray(r) && r.length <= 1,'Não há uma resposta única.');
+  exigir(Array.isArray(r) && r.length <= 1,t('respostaUnica'));
   if (!r.length) return null;
   const item = r[0];
   exigir(gh?item.head.repo?.full_name === s.plano.destino && item.head.sha === s.topo && item.base.sha === s.base :
-    item.source_project_id === item.target_project_id && item.sha === s.topo,'Pedido de outra origem ou versão.');
+    item.source_project_id === item.target_project_id && item.sha === s.topo,t('pedidoOutraOrigem'));
   const numero = gh?item.number:item.iid;
-  exigir(Number.isSafeInteger(numero) && numero > 0,'Número de pedido ausente.');
+  exigir(Number.isSafeInteger(numero) && numero > 0,t('pedidoSemNumero'));
   return numero;
 }
 
 export function abrir(s,conteudo,aceite,salvar) {
-  campos(conteudo,['titulo','descricao']);
-  exigir(s.etapa === 'pronta' && texto(conteudo.titulo) && texto(conteudo.descricao),'Conteúdo público ou etapa inválida.');
+  conteudo = normalizar(conteudo,['titulo','descricao']);
+  exigir(s.etapa === 'pronta' && texto(conteudo.titulo) && texto(conteudo.descricao),t('pedidoInvalido'));
   const id = hash(JSON.stringify([s.codigo,s.plano.destino,s.branch,s.topo,s.base,conteudo]));
   if (!aceite) return {destino:s.plano.destino,base:s.base,versao:s.topo,conteudo,id};
-  exigir(aceite === id,'O conteúdo ou o destino mudou.');
+  exigir(aceite === id,t('pedidoMudou'));
   conferirRamos(s);
-  exigir(!buscar(s),'Já existe um pedido. Reconcilie antes de prosseguir.');
+  exigir(!buscar(s),t('pedidoExiste'));
   s.etapa = 'abrindo';
   s.envio = id;
   salvar();
@@ -53,22 +54,22 @@ export function abrir(s,conteudo,aceite,salvar) {
   reconciliar(s);
 }
 export function reconciliar(s) {
-  exigir(['pronta','abrindo'].includes(s.etapa),'Não há abertura pendente.');
+  exigir(['pronta','abrindo'].includes(s.etapa),t('semAbertura'));
   conferirRamos(s);
   const numero = buscar(s);
-  exigir(numero,'Pedido não localizado. Não repetir automaticamente.');
+  exigir(numero,t('pedidoNaoLocalizado'));
   s.externo = {numero};
   s.etapa = 'acompanhar';
 }
 
 export function acompanhar(s,aceite) {
-  exigir(s.etapa === 'acompanhar','Sem pedido para acompanhar.');
+  exigir(s.etapa === 'acompanhar',t('semPedido'));
   const n = s.externo.numero;
   conferirRamos(s);
-  exigir(buscar(s) === n,'Pedido encerrado ou substituído. Confira o resultado real.');
+  exigir(buscar(s) === n,t('pedidoEncerrado'));
   const lista = rota => {
     const r = api(s,rota+'?per_page=100');
-    exigir(Array.isArray(r) && r.length < 100,'Lista extensa ou incompleta. Faça conferência manual.');
+    exigir(Array.isArray(r) && r.length < 100,t('listaIncompleta'));
     return r;
   };
   let checks, notas, revisao;
@@ -76,7 +77,7 @@ export function acompanhar(s,aceite) {
     const testes = api(s,'commits/'+s.topo+'/check-runs?per_page=100');
     const outros = api(s,'commits/'+s.topo+'/status?per_page=100');
     exigir(testes.total_count === testes.check_runs.length && outros.total_count === outros.statuses.length,
-      'Verificações incompletas.');
+      t('checksIncompletos'));
     checks = [...testes.check_runs.map(x => x.conclusion ?? 'pending'),...outros.statuses.map(x => x.state)];
     notas = [...lista('issues/'+n+'/comments'),...lista('pulls/'+n+'/comments')];
     revisao = lista('pulls/'+n+'/reviews');
@@ -90,7 +91,7 @@ export function acompanhar(s,aceite) {
   s.externo = {numero:n,checks,comentarios:notas.length,revisoes:revisao.length,id};
   if (aceite) {
     exigir(aceite === id && checks.every(c => c === 'success') &&
-      (checks.length || s.plano.semCI === true),'Estado mudou, CI ausente ou verificação pendente.');
+      (checks.length || s.plano.semCI === true),t('estadoCI'));
     s.etapa = 'fechando';
   }
 }

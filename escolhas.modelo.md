@@ -1,29 +1,29 @@
-# User Choices
+# Escolhas do usuário
 
-Blank template. The orchestrator copies it to `escolhas.md` and fills it in with what the user decides in the conversation. The `escolhas.md` file is personal and stays out of Git. A blank entry means the user has not decided yet. Ask when you need the answer.
+Casca vazia. O orquestrador copia para `escolhas.md` e preenche com o que o usuário decidir na conversa. O `escolhas.md` é pessoal e não vai para o Git. Em branco quer dizer que ele ainda não decidiu: pergunte quando fizer falta.
 
-The quota limits and pace alert thresholds go in `limites.json`. The model list goes in `catalogo.md`.
+Os números dos limites de cota e do aviso de ritmo ficam em `limites.json`. A lista de modelos fica em `catalogo.md`.
 
-| Topic | Choice |
+| Assunto | Escolha |
 | --- | --- |
-| Models that run only with approval | |
-| Model by task | |
-| Priority between headroom and reset, margin to reserve, and authorized account | |
-| Controlled workflow per sprint when compatible | |
-| Automatic selection and allowed alternatives by role | |
-| When a limit is reached or quota readings are unavailable | |
-| Rounds per delivery | |
-| When attempts run out | |
-| Review and when it happens | |
-| Interview (short or full) | |
-| Delivery and PR size | |
-| Team approval | |
-| Who merges and whether they wait for approval in chat | |
-| Optional CI | |
-| What requires approval | |
-| Concurrent workers | |
-| Worktrees and branches | |
-| Model research | |
-| Session handoff | |
+| Modelos que só rodam com o sim | |
+| Modelo por tarefa | |
+| Prioridade entre folga e renovação, margem a reservar e conta autorizada | |
+| Fluxo controlado por sprint quando compatível | |
+| Seleção automática e alternativas permitidas por papel | |
+| Ao bater no limite ou ficar sem leitura da cota | |
+| Rodadas por entrega | |
+| Quando as tentativas acabam | |
+| Conferência e momento da revisão | |
+| Entrevista (curta ou completa) | |
+| Entrega e tamanho do PR | |
+| Aprovação da equipe | |
+| Quem faz o merge e se espera o sim no chat | |
+| CI opcional | |
+| O que espera o sim | |
+| Workers ao mesmo tempo | |
+| Cópias de trabalho e branches | |
+| Pesquisa dos modelos | |
+| Troca de sessão | |
 
-## Other User Rules
+## Outras regras do usuário

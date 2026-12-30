@@ -2,6 +2,8 @@
 name: orquestrar
 description: >-
   Modo orquestrador para o Orca: o agente da conversa, em qualquer modelo, vira o orquestrador. Lê no Orca os provedores, modelos e cotas, propõe quem é forte, médio e fraco, combina os limites de uso com o usuário, divide o trabalho em workers, põe outro worker para conferir e relata, sem pôr a mão no código. Use quando o usuário disser "/orquestrar", "orquestra isso", "modo orquestrador" ou pedir para dividir um trabalho entre workers. Orchestrator mode for Orca: splits work across worker agents by model strength and quota.
+metadata:
+  language: pt-BR
 ---
 
 # Orquestrar
@@ -29,7 +31,7 @@ Só isto é fixo:
 
 1. Retomada? Leia o índice, decisões e passagem da branch, confira o Git e o PR reais e siga do ponto pendente. Não repita perguntas nem trabalho aprovado. Pedido novo passa pela confirmação abaixo.
 2. Antes de dividir, leia as instruções, a memória e o código do projeto. Verifique alterações locais, principal, testes, GitHub, proteções, visibilidade e efeitos de envio conforme [entrega](references/pt-BR/entrega.md). Nada de abrir segredos.
-3. Consulte `node <pasta desta skill>/scripts/painel.mjs` e `orca skills get orchestration`. Siga [operação pelo Orca](references/pt-BR/orca.md) para catálogo, fontes oficiais, falhas e alternativa sem Node. Pesquise se faltar catálogo, houver modelo novo ou ausente, pesquisa vencida ou pedido. Não grave ainda.
+3. Consulte `node <pasta desta skill>/scripts/panel.mjs` e `orca skills get orchestration`. Siga [operação pelo Orca](references/pt-BR/orca.md) para catálogo, fontes oficiais, falhas e alternativa sem Node. Pesquise se faltar catálogo, houver modelo novo ou ausente, pesquisa vencida ou pedido. Não grave ainda.
 4. Mostre os provedores ativos, força, modelo e uso indicado, cotas e renovação. Proponha uma configuração ajustável. Com escolhas vigentes, resuma só o que mudou. Se faltar o pedido, pergunte o que a pessoa quer fazer.
 5. Se ainda não souber, pergunte **“Você trabalha sozinho neste projeto ou tem mais gente que precisa aprovar?”** Sugira sozinho se fizer sentido. Ofereça entrevista curta ou completa, com sugestão proporcional ao pedido. Num pedido pequeno e claro, proponha pular as perguntas de produto.
 6. Siga [conversa e memória](references/pt-BR/projeto.md). Resuma o resultado, a prova, o que fica fora, o destino e os efeitos do envio, além das escolhas pendentes. Em trabalho grande, mostre primeiro o PRD inteiro, em linguagem simples.
@@ -63,7 +65,7 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 | Pesquisa dos modelos | de quanto em quanto tempo refazer, mesmo sem modelo novo | a cada 30 dias |
 | Troca de sessão | quando passar a coordenação para uma conversa nova | quando a conversa estiver perto de ser resumida |
 
-- **Onde fica:** se faltar `escolhas.md`, crie a partir de `escolhas.modelo.pt-BR.md`. Preserve os arquivos pessoais existentes e altere só itens autorizados. Catálogo, limites e preferências pessoais ficam fora do Git. Registre na memória compartilhada só os combinados do projeto. Não edite a casca.
+- **Onde fica:** se faltar `escolhas.md`, crie a partir de `escolhas.modelo.md`. Preserve os arquivos pessoais existentes e altere só itens autorizados. Catálogo, limites e preferências pessoais ficam fora do Git. Registre na memória compartilhada só os combinados do projeto. Não edite a casca.
 - **A escolha vence a sugestão.** “Nada” dispensa pausas opcionais depois do ok inicial. Continue respeitando limites do projeto, escopo e autorizações necessárias. Não transforme ausência de resposta em autorização.
 - **Item que ele não respondeu** vira pergunta curta quando fizer falta, com a sugestão junto. Até lá, push, deploy e apagar esperam o sim.
 - **Ele muda quando quiser, falando.** Atualize só o item autorizado após o ok e confirme em uma linha. Vale também só para um trabalho, se ele disser.

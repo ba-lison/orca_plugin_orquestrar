@@ -40,7 +40,7 @@ Para GitHub ou GitLab, use `entrega` igual a `github` ou `gitlab`, com `destino`
 
 ## Operar pela conversa
 
-Na raiz da cópia da sprint use `node <skill>/scripts/fluxo.mjs` com os argumentos abaixo. Nunca peça comandos ao usuário. O resultado privado de `validar` contém escolhas pessoais.
+Na raiz da cópia da sprint use `node <skill>/scripts/workflow.mjs` com os argumentos abaixo. Nunca peça comandos ao usuário. O resultado privado de `validar` contém escolhas pessoais.
 
 1. `validar <arquivo>` verifica a estrutura e calcula o identificador dos bytes do roteiro, limites, pasta e branch. Mostre o combinado em linguagem simples, inclusive efeitos e limites. Registre na conversa o aceite referente a essa configuração. O identificador detecta mudanças e não autentica quem autorizou. Aceite anterior só vale se cobrir exatamente esse trabalho. Mudou algo relevante, confirme de novo.
 2. `iniciar <arquivo> <id> <run>` usa a execução corrente já identificada. `estado` mostra a etapa e o histórico. `mapa` escreve HTML privado na saída padrão. Para mostrar ao usuário salve fora do projeto. Atualize o mapa ao retomar.

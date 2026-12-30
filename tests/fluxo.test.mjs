@@ -4,9 +4,12 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {validar,parecer,corrigir,falhaDeTeste,relato} from '../scripts/roteiro.mjs';
 import {abrir,acompanhar,reconciliar} from '../scripts/entrega.mjs';
+import {usarIdioma} from '../scripts/idioma.mjs';
 import {mock} from 'node:test';
 import child from 'node:child_process';
 import {syncBuiltinESMExports} from 'node:module';
+
+usarIdioma({idioma:'pt-BR'});
 
 const opcao = {agente:'exemplo',modelo:'medio'};
 const plano = {versao:1,base:'main',objetivo:'Somar',criterios:'Soma correta',arquivos:['soma.js'],
