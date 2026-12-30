@@ -8,10 +8,11 @@ Os números dos limites de cota e do aviso de ritmo ficam em `limites.json`. A l
 | --- | --- |
 | Modelos que só rodam com o sim | |
 | Modelo por tarefa | |
+| Seleção automática e alternativas permitidas por papel | |
 | Ao bater no limite ou ficar sem leitura da cota | |
 | Rodadas por entrega | |
 | Quando as tentativas acabam | |
-| Conferência | |
+| Conferência e momento da revisão | |
 | Entrevista (curta ou completa) | |
 | Entrega e tamanho do PR | |
 | Aprovação da equipe | |

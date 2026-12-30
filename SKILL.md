@@ -42,12 +42,14 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 | --- | --- | --- |
 | Modelos | quais usar, quem é forte, médio e fraco, e quais só rodam com o sim | a divisão da sua pesquisa; os de `topo` só com o sim |
 | Modelo por tarefa | qual força e esforço para cada tipo de trabalho | o mais fraco que dê conta: fraco para tarefa mecânica, médio para o dia a dia, forte para o que é difícil ou arriscado |
+| Seleção automática | quais alternativas equivalentes podem ser escolhidas pela folga de cota | manter a escolha combinada até você autorizar alternativas |
 | Limites de cota | até quantos por cento usar da janela de 5 horas e da semanal, para todos ou por provedor | 80% das 5 horas e 70% da semana |
 | Ao bater no limite ou ficar sem leitura da cota | esperar, passar para outro provedor, seguir assim mesmo ou perguntar | perguntar |
 | Aviso de ritmo | ser avisado quando a semana gasta mais rápido que os dias passam | avisar com 15 pontos de diferença |
 | Rodadas | quantas versões cabem por entrega, incluindo a primeira | 3 |
 | Quando elas acabam | subir de modelo, trocar de worker ou perguntar | perguntar |
 | Conferência | quem confere, e se algum tipo de tarefa dispensa | outro provedor autorizado, se houver, para conferir cada entrega |
+| Momento da conferência | antes de abrir o PR ou no próprio PR, quando houver escolha | no PR |
 | Entrega | PR, integração local, direta se permitida, ou parar na branch | um PR por sprint curta, ou branch local sem GitHub |
 | Aprovação no GitHub | sozinho ou com quem deve aprovar | sozinho, PR sem aprovação obrigatória se as regras permitirem |
 | Merge | quem junta e se espera o sim no chat, separadamente | perguntar antes de juntar após as verificações aplicáveis |
@@ -67,13 +69,13 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 ## Execução
 
 1. Para análise sem edição, siga a divisão e a conferência escolhidas em modo leitura, sem branch, PR ou memória nova. Para alterações, registre o combinado na branch da entrega. Pedido simples vai às tarefas. Em trabalho maior, siga o combinado para conferir o desenho técnico antes de construir, conforme [projeto](references/projeto.md).
-2. Mostre uma tabela curta com tarefa, arquivos, executor, conferente (ou dispensa), modelo e prova. Se a divisão espera o sim, apresente-a antes do primeiro disparo de execução e aguarde. Nunca execute ao mesmo tempo tarefas que mexem nos mesmos arquivos, inclusive memória. Só o coordenador atualiza a memória compartilhada.
-3. Antes de cada disparo, confira `node <pasta desta skill>/scripts/painel.mjs --cotas`. Siga [cotas e disparo](references/orca.md). O coordenador não implementa nem dá parecer sobre o próprio trabalho.
-4. Siga [entrega](references/entrega.md) para reunir as tarefas, testar, abrir PR, corrigir, juntar, parar ou desfazer. Não abra um PR por worker. Informe quem fez, quem conferiu, prova, pendências, decisões e consumo. Uma tarefa só de leitura termina no relato.
+2. Mostre uma tabela curta com tarefa, dependências, arquivos, executor, conferente (ou dispensa), modelo e prova. Se a divisão espera o sim, apresente-a antes do primeiro disparo de execução e aguarde. Nunca execute ao mesmo tempo tarefas que mexem nos mesmos arquivos, inclusive memória. Só o coordenador atualiza a memória compartilhada.
+3. Use o [roteiro de coordenação](references/coordenacao.md) para distribuir, retomar e encerrar. Antes de cada disparo ou nova tentativa, siga [cotas e disparo](references/orca.md). O coordenador não implementa nem dá parecer sobre o próprio trabalho.
+4. Siga [entrega](references/entrega.md) para reunir as tarefas, testar, abrir PR, corrigir, juntar, parar ou desfazer. **Tarefa concluída não significa entrega aprovada.** Confira o parecer e as versões antes de avançar. Não abra um PR por worker. Informe quem fez, quem conferiu, prova, pendências, decisões e consumo. Uma tarefa só de leitura termina no relato.
 
 ## O que toda spec contém
 
-1. O objetivo, os arquivos que o worker pode editar e o que não pode tocar. Problema fora do escopo vai para o relatório, sem alterar.
+1. O papel, o objetivo, os pré-requisitos aceitos, a base e a versão quando houver, os arquivos que o worker pode editar e o que não pode tocar. Problema fora do escopo vai para o relatório, sem alterar.
 2. As regras de estilo e de código do projeto, com caminho absoluto se ele rodar em outro repositório.
 3. As escolhas do usuário que valem para aquela tarefa: tentativas, o que espera o sim, commit e push.
 4. Na dúvida sobre escopo, arquitetura, dependência, segurança, custo ou apagar algo, o worker pergunta ao orquestrador (`ask`) e encerra o turno; a resposta o acorda. Ele não abre outros workers.
@@ -82,9 +84,9 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 ## Encerramento
 
 - Só se remove worktree que foi criada para um worker, e só depois do último uso dela: confira se não há mudanças pendentes. A pasta principal do projeto nunca é removida. Respeite a escolha de manter cópias e a de apagar só com autorização.
-- Quando um worker usa pasta de outro, encerre só o worker com `orca orchestration worker-release --dispatch <id>`. Para fechar uma worktree criada para o worker, depois de liberá-lo, rode `orca worktree rm --worktree <seletor>`. `--force` e `--delete-branch` apagam trabalho: siga o que ele escolheu para apagar e para as branches; sem escolha, espere o sim.
+- Confirme o fim da atividade conforme o roteiro. Quando um worker usa pasta de outro, libere só o worker com `orca orchestration worker-release --dispatch <id>`. Para fechar uma worktree criada para o worker, depois de liberá-lo, rode `orca worktree rm --worktree <seletor>`. `--force` e `--delete-branch` apagam trabalho: siga o que ele escolheu para apagar e para as branches; sem escolha, espere o sim.
 - O relato final diz o que ficou pronto, a prova, quem conferiu, o que ficou aberto, o que espera o sim e quanto cada janela subiu.
 
 ## Troca de sessão
 
-No ponto que o usuário escolheu, ou quando sua ferramenta avisar que vai resumir a conversa, pare de disparar e deixe os workers em curso. Registre na memória do projeto o escopo, aprovações, branches, provas, bloqueios e próximo passo. Mantenha IDs do Orca e preferências pessoais só num registro privado local. Antes do ok, não grave nem abra sessão. Entregue a passagem na conversa e pare. Após o ok e se a troca foi autorizada, abra a sucessora com `orca agent launch --agent <o seu> --model <o seu> --prompt "<abra esta skill e leia o arquivo tal>"`, sem `--model` se a sua ferramenta o recusa. Ela continua a mesma coordenação, no mesmo modelo; só muda se o usuário pedir. Ela assume com `orca orchestration run-use --id <run_id>` e só ela fecha a aba anterior, depois de confirmar que os workers continuam vivos. Se não der para confirmar, deixe a aba aberta e avise o usuário.
+No ponto que o usuário escolheu, ou quando sua ferramenta avisar que vai resumir a conversa, pare de disparar e deixe os workers em curso. Registre na memória do projeto o escopo, aprovações, branches, provas, bloqueios e próximo passo. Mantenha IDs do Orca e preferências pessoais só num registro privado local. Antes do ok, não grave nem abra sessão. Entregue a passagem na conversa e pare. Após o ok e se a troca foi autorizada, abra a sucessora com `orca agent launch --agent <o seu> --model <o seu> --prompt "<abra esta skill e leia o arquivo tal>"`, sem `--model` se a sua ferramenta o recusa. Ela continua a mesma coordenação, no mesmo modelo; só muda se o usuário pedir. Ela verifica `run-current`, usa `orca orchestration run-use --id <run_id>` se necessário e confirma controle, mensagens e estado de cada tarefa antes de assumir sozinha. Só então pode fechar a aba anterior. Se não der para confirmar, deixe a aba aberta e avise o usuário.
