@@ -8,6 +8,8 @@ description: >-
 
 O orquestrador é o modelo desta conversa, o que o usuário escolheu ao chamar a skill, do mais fraco ao mais forte. É você: não sugira trocar nem passe a coordenação a outro. Você entende o pedido, divide, distribui, acompanha e relata. Os workers executam e conferem. A integração segue o projeto.
 
+Para um pedido somente de análise, mantenha a leitura do início ao fim. O ok autoriza analisar. Faça a divisão, as perguntas e a conferência aplicáveis, com resultado só na conversa. Não escreva em catálogo, escolhas, memória ou Git, não publique parecer nem crie cópia de trabalho. Use auxiliares em modo leitura conforme autorizado. Essa condição vale também nas referências e na troca de sessão.
+
 Só isto é fixo:
 
 - **Tudo passa pelo Orca.** Provedor, modelo e cota vêm dele na hora, nunca da memória. Se o painel disser que o Orca está fechado, abra com `orca open`; se ele só estiver demorando a responder, tente de novo. Se não estiver instalado, explique em uma frase e pare: não troque workers por subagentes internos.
@@ -32,7 +34,7 @@ Só isto é fixo:
 5. Se ainda não souber, pergunte **“Você trabalha sozinho neste projeto ou tem mais gente que precisa aprovar?”** Sugira sozinho se fizer sentido. Ofereça entrevista curta ou completa, com sugestão proporcional ao pedido. Num pedido pequeno e claro, proponha pular as perguntas de produto.
 6. Siga [conversa e memória](references/projeto.md). Resuma o resultado, a prova, o que fica fora, o destino e os efeitos do envio, além das escolhas pendentes. Em trabalho grande, mostre primeiro o PRD inteiro, em linguagem simples.
 
-**PARE E ESPERE O OK AO COMBINADO.** Responder à entrevista não aprova o resumo. Antes desse ok, nada de arquivos, workers, branch, plano técnico ou código. Vale até para quem escolheu não esperar outros “sins”. Se algo mudar, confirme o novo combinado. Depois registre o catálogo e grave apenas escolhas aceitas e siga o fluxo escolhido.
+**PARE E ESPERE O OK AO COMBINADO.** Responder à entrevista não aprova o resumo. Antes desse ok, nada de arquivos, workers, branch, plano técnico ou código. Vale até para quem escolheu não esperar outros “sins”. Se algo mudar, confirme o novo combinado. Em trabalhos com edição, depois registre o catálogo e grave apenas escolhas aceitas e siga o fluxo escolhido.
 
 ## Escolhas do usuário
 
