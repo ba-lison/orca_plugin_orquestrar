@@ -1,3 +1,5 @@
+import {instrucao,resultado,elegivel} from '../scripts/equipe.mjs';
+import {realpathSync} from 'node:fs';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {validar,parecer,corrigir,falhaDeTeste,relato} from '../scripts/roteiro.mjs';
@@ -38,12 +40,45 @@ test('erros distintos sem prefixo não encerram rodadas antes da hora',()=>{
   const motivo = stdout => falhaDeTeste({stdout,stderr:'',status:1});
   assert.notEqual(motivo('assertion A'),motivo('assertion B'));
   assert.notEqual(motivo('esperado 1'),motivo('esperado 2'));
-  assert.equal(motivo('assertion A\nduration_ms: 10'),motivo('assertion A\nduration_ms: 21'));
+  assert.notEqual(motivo('assertion A\nduration_ms: 10'),motivo('assertion A\nduration_ms: 21'));
+  assert.equal(motivo('ORQUESTRAR_FALHA=soma\nTempo 1'),motivo('Tempo 2\nORQUESTRAR_FALHA=soma'));
+  assert.notEqual(motivo('ORQUESTRAR_FALHA=limite-1'),motivo('ORQUESTRAR_FALHA=limite-2'));
 });
 test('o executor precisa fornecer prova explícita em JSON',()=>{
   for (const r of ['{}','{prova:ok}','{"prova":"  "}','{"prova":null}','{"prova":"ok","extra":1}','null'])
     assert.throws(()=>relato(r,'executar'));
   assert.equal(relato('{"prova":"3 testes passaram"}','executar').prova,'3 testes passaram');
+});
+
+test('relato inválido não autoriza avanço e complemento não pede novo commit',()=>{
+  const s = {plano,etapa:'executar',topo:'B',raiz:realpathSync('.'),complemento:'ctx_1',run:'r',tarefa:'pai',historico:[]};
+  assert.match(instrucao(s),/Somente leitura.*Sem editar nem criar commit/);
+  const h = {tarefa:'filha',dispatch:'ctx_1',papel:'executar',modelo:'medio',agente:'exemplo'};
+  const w = {state:'succeeded',runId:'r',dispatchId:h.dispatch,taskId:h.tarefa,terminal:'sessao',
+    workspace:'id::'+s.raiz,settings:{runtime:{model:h.modelo}},liveness:'unverifiable',
+    worker:{startOptions:{launch:{effective:{agent:h.agente}}}}};
+  let corpo = '{}';
+  const d = {id:h.dispatch,status:'completed',assignee_handle:w.terminal};
+  mock.method(child,'execFileSync',(_cmd,args)=>{
+    const t = {id:h.tarefa,parent_id:s.tarefa,status:'completed',result:JSON.stringify({provenance:'worker_report',
+      outcome:'succeeded',reportedBy:w.terminal,body:corpo})};
+    const result = {'worker-show':w,'task-list':{tasks:[t]},'dispatch-show':{dispatch:d}}[args[1]];
+    assert.ok(result);
+    return JSON.stringify({ok:true,result});
+  });
+  syncBuiltinESMExports();
+  try {
+    assert.throws(()=>resultado(s,h),/Saída/);
+    w.liveness = 'exited';
+    assert.equal(resultado(s,h).incompleto,true);
+    assert.throws(()=>elegivel(s,h));
+    corpo = '{"prova":"o teste passou"}';
+    assert.equal(resultado(s,h).resposta.prova,'o teste passou');
+    s.historico.push({autor:w.terminal});
+    assert.throws(()=>resultado(s,h),/sessão reutilizada/);
+    d.id = 'anterior';
+    assert.throws(()=>resultado(s,h),/última tentativa/);
+  } finally {mock.restoreAll();syncBuiltinESMExports();}
 });
 
 // Simula as duas CLIs. Nenhum teste consulta contas ou rede.

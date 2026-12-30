@@ -64,10 +64,10 @@ export function relato(corpo, papel) {
 }
 
 export function falhaDeTeste(r) {
-  // Mantenha o conteúdo dos diagnósticos, inclusive números e falhas sem prefixo.
-  const limpar = t => t.replace(/\r\n/g,'\n').replace(/^\s*(?:#\s*)?duration_ms[: ]+\s*[\d.]+\s*$/gm,'').trim();
-  const chave = hash(JSON.stringify([r.status,limpar(r.stdout),limpar(r.stderr)]));
-  return 'Teste falhou, saída '+r.status+'. Reproduza o comando. Referência '+chave.slice(0,16);
+  // Só um diagnóstico declarado pelo teste distingue o erro de tempos e logs variáveis.
+  const ids = r.stdout.split(/\r?\n/).filter(l => /^ORQUESTRAR_FALHA=[A-Za-z0-9_./:-]+$/.test(l));
+  const chave = hash(JSON.stringify(ids.length?[r.status,ids.sort()]:[r.status,r.stdout,r.stderr]));
+  return 'Teste falhou, saída '+r.status+'. Reproduza o comando. Referência '+chave;
 }
 
 export function corrigir(s, falhas) {
