@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {validar,parecer,corrigir} from '../scripts/roteiro.mjs';
+import {validar,parecer,corrigir,falhaDeTeste,relato} from '../scripts/roteiro.mjs';
 import {abrir,acompanhar,reconciliar} from '../scripts/entrega.mjs';
 import {mock} from 'node:test';
 import child from 'node:child_process';
@@ -32,6 +32,18 @@ test('uma nova sessão não reinicia a contagem e falhas repetidas retêm a entr
   corrigir(outra,['ERRO B','erro   A']);
   assert.equal(outra.etapa,'retida');
   assert.equal(outra.rodada,2);
+});
+
+test('erros distintos sem prefixo não encerram rodadas antes da hora',()=>{
+  const motivo = stdout => falhaDeTeste({stdout,stderr:'',status:1});
+  assert.notEqual(motivo('assertion A'),motivo('assertion B'));
+  assert.notEqual(motivo('esperado 1'),motivo('esperado 2'));
+  assert.equal(motivo('assertion A\nduration_ms: 10'),motivo('assertion A\nduration_ms: 21'));
+});
+test('o executor precisa fornecer prova explícita em JSON',()=>{
+  for (const r of ['{}','{prova:ok}','{"prova":"  "}','{"prova":null}','{"prova":"ok","extra":1}','null'])
+    assert.throws(()=>relato(r,'executar'));
+  assert.equal(relato('{"prova":"3 testes passaram"}','executar').prova,'3 testes passaram');
 });
 
 // Simula as duas CLIs. Nenhum teste consulta contas ou rede.

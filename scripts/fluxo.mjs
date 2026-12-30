@@ -6,7 +6,7 @@ import {execFileSync,spawnSync} from 'node:child_process';
 import {readFileSync,realpathSync,existsSync,mkdirSync,writeFileSync,renameSync,unlinkSync} from 'node:fs';
 import {join,resolve} from 'node:path';
 import {randomUUID} from 'node:crypto';
-import {validar,exigir,hash,parecer,corrigir,texto,campos} from './roteiro.mjs';
+import {validar,exigir,hash,parecer,corrigir,texto,falhaDeTeste} from './roteiro.mjs';
 import {orca,tarefas,mostrar,selecionar,disparar,localizar,elegivel,resultado} from './equipe.mjs';
 
 const [acao,a,b,c] = process.argv.slice(2);
@@ -69,8 +69,7 @@ function testar(s,salvar) {
   conferir(s);
   Object.assign(h,{fim:Date.now(),saida:r.status,prova:hash(JSON.stringify([r.stdout,r.stderr]))});
   if (r.status !== 0) {
-    const erro = (r.stdout+'\n'+r.stderr).split('\n').filter(l => /not ok|error|fail|erro/i.test(l)).join(' ').replace(/\d+(\.\d+)?/g,'#');
-    corrigir(s,['Teste falhou, saída '+r.status+'. Reproduza o comando. Referência '+hash(erro).slice(0,12)]);
+    corrigir(s,[falhaDeTeste(r)]);
     return;
   }
   s.teste = s.topo;
@@ -135,13 +134,9 @@ function avancar(s,salvar) {
     const head = conferir(s,h.papel === 'executar');
     const resp = r.resposta;
     if (h.papel === 'planejar') {
-      campos(resp,['plano']);
-      exigir(texto(resp.plano),'Plano incompleto.');
       s.desenho = resp.plano;
       s.etapa = s.plano.executar?'executar':'testar';
     } else if (h.papel === 'executar') {
-      campos(resp,['prova']);
-      exigir(texto(resp.prova),'Falta prova do executor.');
       s.topo = head;
       s.etapa = 'testar';
     } else {
