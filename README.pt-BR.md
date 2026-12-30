@@ -30,9 +30,11 @@ O Orquestrar é uma skill para quem usa o [Orca](https://orca.dev) e quer dividi
 
 Primeiro, ele lê o projeto e pergunta só o que falta decidir. Cada pergunta vem com uma sugestão. Se o pedido for pequeno, basta confirmar um resumo. Se for maior, você aprova uma descrição do que vai conseguir fazer (PRD). Outro agente confere o plano técnico (SDD).
 
-Depois do seu ok, o orquestrador sugere quem faz cada parte. Se você autorizar a escolha automática, ele compara os modelos que você aceitou para aquela tarefa e escolhe o que tem mais folga até o limite de uso. Ele explica a escolha.
+Depois do seu ok, o orquestrador sugere quem faz cada parte. Se você autorizar a escolha automática, ele compara os modelos que você aceitou para aquela tarefa e explica a escolha. Você pode priorizar a maior folga de uso ou a cota que renova primeiro.
 
 Agentes podem trabalhar ao mesmo tempo em arquivos diferentes. Se uma tarefa depende de outra, o orquestrador confere o resultado antes de liberar a próxima. Se a conversa cair, ele verifica o que já aconteceu antes de repetir uma ação.
+
+No **fluxo controlado**, a tarefa principal fica aberta durante as correções. O programa roda os testes e só libera a entrega com o parecer de outro agente sobre a versão testada. Você pode pedir o histórico de cada tentativa.
 
 ## Demonstração e recursos
 

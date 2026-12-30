@@ -6,6 +6,7 @@
 //   node painel.mjs --vigiar 10 --por 110 relê a cada 10 min, por até 110; sai assim que algo bater no limite
 //   --so claude,codex                     restringe aos provedores citados
 // Saída da vigia: 0 = tempo acabou sem novidade, 3 = limite atingido, 4 = perdeu a leitura de uma cota, 1 = erro.
+import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {existsSync, readFileSync} from 'node:fs';
 import {dirname, join} from 'node:path';
@@ -121,11 +122,12 @@ async function modelos(agentes) {
 
 // Sugestão local. O coordenador só fornece alternativas equivalentes já autorizadas.
 async function escolher(agentes, lim) {
-  if (args.length !== 1 || process.stdin.isTTY) throw new Error('use --escolher sozinho com a lista pela entrada padrão');
+  if (!args.every(a => ['--escolher','--renovacao'].includes(a)) || process.stdin.isTTY)
+    throw new Error('use --escolher [--renovacao] com a lista pela entrada padrão');
   let opcoes;
   try { opcoes = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, '')); } catch {}
   if (!Array.isArray(opcoes) || !opcoes.length || opcoes.some(o => !o || typeof o.agente !== 'string' ||
-      typeof o.modelo !== 'string' || Object.keys(o).some(k => !['agente','modelo','esforco','grupo','janelas'].includes(k))))
+      typeof o.modelo !== 'string' || Object.keys(o).some(k => !['agente','modelo','esforco','grupo','janelas','reserva','conta'].includes(k))))
     throw new Error('informe opções com agente, modelo e apenas os campos documentados');
   const catalogos = new Map();
   for (const {agente} of opcoes) {
@@ -133,12 +135,17 @@ async function escolher(agentes, lim) {
     try { catalogos.set(agente, (await orca('agent', 'models', '--agent', agente)).models); }
     catch { catalogos.set(agente, null); }
   }
-  const rate = await cotas(), agora = Date.now();
-  const avaliadas = opcoes.map(({agente, modelo, esforco, grupo = '', janelas}, i) => {
+  const contas = await orca('account','list'), rate = contas.rateLimits ?? {}, agora = Date.now();
+  const avaliadas = opcoes.map(({agente, modelo, esforco, grupo = '', janelas, reserva = 0, conta}, i) => {
     const opcao = i + 1, fora = motivo => ({opcao, motivo});
     const m = catalogos.get(agente)?.find(x => x.id === modelo);
     if (!modelo || !m || (esforco !== undefined && !m.efforts?.some(e => e.value === esforco)))
       return fora('agente, modelo ou esforço indisponível');
+    const perfil = contas[agente];
+    const atual = perfil && (perfil.activeAccountIdsByRuntime?.host ?? perfil.activeAccountId ?? 'system');
+    const vinculo = atual ? createHash('sha256').update(agente + ':' + atual).digest('hex') : null;
+    if (conta !== undefined && (!vinculo || conta !== vinculo)) return fora('conta ativa diferente ou não identificada');
+    if (!Number.isFinite(reserva) || reserva < 0 || reserva > 100) return fora('reserva inválida');
     const r = rate[COTA[agente] ?? agente];
     const js = grupos(r).find(([nome]) => nome === grupo)?.[1];
     if (!js?.length || !Number.isFinite(r.updatedAt) || r.updatedAt > agora || agora - r.updatedAt > 900000)
@@ -153,13 +160,14 @@ async function escolher(agentes, lim) {
       if (!Number.isFinite(w.usedPercent) || w.usedPercent < 0 || w.usedPercent > 100 ||
           !Number.isFinite(w.resetsAt) || w.resetsAt <= agora) return fora('leitura incompleta ou vencida');
       if (!Number.isFinite(tetos[j])) return fora('janela sem limite');
-      const margem = tetos[j] - w.usedPercent;
+      const margem = tetos[j] - w.usedPercent - reserva;
       if (margem <= 0) return fora('limite atingido');
       if (margem < folga) { folga = margem; janela = j; renova = w.resetsAt; }
     }
-    return {opcao, folga, janela, renova};
+    return {opcao, folga, janela, renova, reserva, vinculo};
   });
-  const melhor = avaliadas.filter(x => x.folga > 0).sort((a, b) => b.folga - a.folga)[0];
+  const melhor = avaliadas.filter(x => x.folga > 0).sort((a, b) =>
+    (tem('renovacao') && a.renova - b.renova) || b.folga - a.folga)[0];
   console.log(JSON.stringify({escolha: melhor?.opcao ?? null, avaliadas}));
   if (!melhor) process.exitCode = 2;
 }

@@ -51,6 +51,7 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 | Rodadas | quantas versões cabem por entrega, incluindo a primeira | 3 |
 | Quando elas acabam | subir de modelo, trocar de worker ou perguntar | perguntar |
 | Conferência | quem confere, e se algum tipo de tarefa dispensa | outro provedor autorizado, se houver, para conferir cada entrega |
+| Fluxo controlado | registrar cada tentativa e exigir por código teste e parecer da versão em uma sprint local | oferecer quando o roteiro for compatível |
 | Momento da conferência | antes de abrir o PR ou no próprio PR, quando houver escolha | no PR |
 | Entrega | PR, integração local, direta se permitida, ou parar na branch | um PR por sprint curta, ou branch local sem GitHub |
 | Aprovação no GitHub | sozinho ou com quem deve aprovar | sozinho, PR sem aprovação obrigatória se as regras permitirem |
@@ -72,7 +73,7 @@ A coluna da direita é só o ponto de partida que você mostra na abertura. As s
 
 1. Para análise sem edição, siga a divisão e a conferência escolhidas em modo leitura, sem branch, PR ou memória nova. Para alterações, registre o combinado na branch da entrega. Pedido simples vai às tarefas. Em trabalho maior, siga o combinado para conferir o desenho técnico antes de construir, conforme [projeto](references/projeto.md).
 2. Mostre uma tabela curta com tarefa, dependências, arquivos, executor, conferente (ou dispensa), modelo e prova. Se a divisão espera o sim, apresente-a antes do primeiro disparo de execução e aguarde. Nunca execute ao mesmo tempo tarefas que mexem nos mesmos arquivos, inclusive memória. Só o coordenador atualiza a memória compartilhada.
-3. Use o [roteiro de coordenação](references/coordenacao.md) para distribuir, retomar e encerrar. Antes de cada disparo ou nova tentativa, siga [cotas e disparo](references/orca.md). O coordenador não implementa nem dá parecer sobre o próprio trabalho.
+3. Se foi escolhido o [fluxo controlado](references/fluxo.md), acompanhe os passos pelo programa até concluir ou informar o bloqueio. Não duplique os disparos nem pule verificações por fora. Nos demais casos, use o [roteiro de coordenação](references/coordenacao.md) para distribuir, retomar e encerrar. Antes de cada disparo ou nova tentativa, siga [cotas e disparo](references/orca.md). O coordenador não implementa nem dá parecer sobre o próprio trabalho.
 4. Siga [entrega](references/entrega.md) para reunir as tarefas, testar, abrir PR, corrigir, juntar, parar ou desfazer. **Tarefa concluída não significa entrega aprovada.** Confira o parecer e as versões antes de avançar. Não abra um PR por worker. Informe quem fez, quem conferiu, prova, pendências, decisões e consumo. Uma tarefa só de leitura termina no relato.
 
 ## O que toda spec contém

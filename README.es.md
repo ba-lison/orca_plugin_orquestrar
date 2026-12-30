@@ -30,9 +30,11 @@ Orquestrar es una skill para quienes usan [Orca](https://orca.dev) y quieren rep
 
 Primero, el agente lee el proyecto y pregunta solo lo que queda por decidir. Cada pregunta incluye una sugerencia. Para un cambio pequeño, basta con confirmar un resumen. Si el proyecto es más grande, apruebas una descripción en lenguaje sencillo de lo que podrás hacer (PRD). Otro agente revisa el plan técnico (SDD).
 
-Cuando das el visto bueno, el coordinador propone quién se encarga de cada parte. Si autorizas la selección automática, compara los modelos que aceptaste para esa tarea, elige el que tiene más margen hasta su límite de uso y explica por qué.
+Cuando das el visto bueno, el coordinador propone quién se encarga de cada parte. Si autorizas la selección automática, compara los modelos que aceptaste para esa tarea y explica su elección. Puedes dar prioridad al mayor margen de uso o a la cuota que se renueva primero.
 
 Los agentes pueden trabajar en paralelo en archivos distintos. Si una tarea depende de otra, el coordinador comprueba el primer resultado antes de iniciar la siguiente. Si se interrumpe la conversación, revisa lo que ya ocurrió antes de repetir una acción.
+
+En el **flujo controlado**, la tarea principal sigue abierta durante las correcciones. El programa ejecuta las pruebas y exige que otro agente apruebe la versión probada antes de continuar. Puedes pedir el historial de cada intento.
 
 ## Demostración y funciones
 
